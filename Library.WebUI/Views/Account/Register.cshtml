@@ -1,0 +1,38 @@
+@model Library.WebUI.Models.Account.RegisterViewModel
+@{
+    Layout = "_Layout";
+}
+
+<h2>Kayıt Ol</h2>
+
+<form asp-action="Register" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label class="form-label">Ad</label>
+        <input name="Name" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Soyad</label>
+        <input name="Surname" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Kullanıcı Adı</label>
+        <input name="UserName" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">E-posta</label>
+        <input name="Email" type="email" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Parola</label>
+        <input name="Password" type="password" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Parola (Tekrar)</label>
+        <input name="ConfirmPassword" type="password" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+    <a asp-action="Login" class="btn btn-secondary">Zaten hesabım var</a>
+</form>

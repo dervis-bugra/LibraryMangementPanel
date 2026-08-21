@@ -1,0 +1,61 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="row">
+    <div class="col-lg-4 col-md-6 mb-4">
+        <a asp-controller="Book" asp-action="Index" class="text-decoration-none">
+            <div class="card gradient-1">
+                <div class="card-body">
+                    <h3 class="card-title text-white">Kitaplar</h3>
+                    <p class="text-white mb-0">Kitap listesi, ekleme, güncelleme</p>
+                    <span class="float-right display-5 opacity-5"><i class="icon-book-open"></i></span>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-lg-4 col-md-6 mb-4">
+        <a asp-controller="Category" asp-action="Index" class="text-decoration-none">
+            <div class="card gradient-2">
+                <div class="card-body">
+                    <h3 class="card-title text-white">Kategoriler</h3>
+                    <p class="text-white mb-0">Kategori listesi, ekleme, güncelleme</p>
+                    <span class="float-right display-5 opacity-5"><i class="icon-list"></i></span>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-lg-4 col-md-6 mb-4">
+        <a asp-controller="Member" asp-action="Index" class="text-decoration-none">
+            <div class="card gradient-3">
+                <div class="card-body">
+                    <h3 class="card-title text-white">Üyeler</h3>
+                    <p class="text-white mb-0">Üye listesi, ekleme, güncelleme</p>
+                    <span class="float-right display-5 opacity-5"><i class="icon-people"></i></span>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-lg-4 col-md-6 mb-4">
+        <a asp-controller="Announcement" asp-action="Index" class="text-decoration-none">
+            <div class="card gradient-4">
+                <div class="card-body">
+                    <h3 class="card-title text-white">Duyurular</h3>
+                    <p class="text-white mb-0">Duyuru listesi, ekleme, güncelleme</p>
+                    <span class="float-right display-5 opacity-5"><i class="icon-bell"></i></span>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-lg-4 col-md-6 mb-4">
+        <a asp-controller="NewsletterSubscriber" asp-action="Index" class="text-decoration-none">
+            <div class="card gradient-1">
+                <div class="card-body">
+                    <h3 class="card-title text-white">Bülten Aboneleri</h3>
+                    <p class="text-white mb-0">Abone listesi, ekleme, güncelleme</p>
+                    <span class="float-right display-5 opacity-5"><i class="icon-envelope"></i></span>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>

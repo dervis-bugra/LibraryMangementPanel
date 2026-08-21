@@ -1,0 +1,79 @@
+using Library.BusinessLayer.Abstract;
+using Library.BusinessLayer.Concrete;
+using Library.DataAccsessLayer.Abstarct;
+using Library.DataAccsessLayer.Context;
+using Library.DataAccsessLayer.EntityFramework;
+using Library.EntityLayer.Identity;
+using Library.WebApi.Mapping;
+using Library.WebApi.Services;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddDbContext<IdentityContext>();
+
+builder.Services.AddIdentity<AppUser,AppRole>()
+    .AddEntityFrameworkStores<IdentityContext>()
+    .AddDefaultTokenProviders();
+
+builder.Services.AddAuthentication(options =>
+{
+    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+})
+.AddJwtBearer(options =>
+{
+    options.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidateIssuer = true,
+        ValidateAudience = true,
+        ValidateLifetime = true,
+        ValidateIssuerSigningKey = true,
+        ValidIssuer = builder.Configuration["Jwt:Issuer"],
+        ValidAudience = builder.Configuration["Jwt:Audience"],
+        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]!))
+    };
+});
+builder.Services.AddAutoMapper(cfg => cfg.AddProfile<MappingProfile>());
+// Add services to the container.
+builder.Services.AddControllers();
+builder.Services.AddScoped<TokenService>();
+// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+builder.Services.AddOpenApi();
+builder.Services.AddDbContext<LibraryContext>();
+
+builder.Services.AddScoped<IBookDal, EfBookDal>();
+builder.Services.AddScoped<IBookService, BookManager>();
+
+builder.Services.AddScoped<IAnnouncementDal,EfAnnouncementDal >();
+builder.Services.AddScoped<IAnnouncementService, AnnouncementManager>();
+
+builder.Services.AddScoped<ICategoryDal,EfCategoryDal>();
+builder.Services.AddScoped<ICategoryService, CategoryManager>();
+
+builder.Services.AddScoped<IMemberDal,EfMemberDal>();
+builder.Services.AddScoped<IMemberService, MemberManager>();
+
+builder.Services.AddScoped<INewsletterSubscriberDal,EfNewletterSubscriberDal>();
+builder.Services.AddScoped<INewsletterSubscriberService,NewsletterSubscriberManager >();
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+    app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "Library API v1"));
+}
+
+
+app.UseAuthentication();
+app.UseAuthorization();
+
+app.MapControllers();
+
+app.Run();

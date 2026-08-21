@@ -1,0 +1,45 @@
+@model AddBookViewModel
+@{
+    ViewData["Title"] = "Yeni Kitap Ekle";
+}
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-body">
+                <form asp-action="AddBook" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Başlık</label>
+                        <input name="Title" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Yazar</label>
+                        <input name="Author" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">ISBN</label>
+                        <input name="ISBN" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Sayfa Sayısı</label>
+                        <input name="PageCount" type="number" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Yayın Yılı</label>
+                        <input name="PublishYear" type="number" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Kapak Görseli</label>
+                        <input name="CoverImage" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Özet</label>
+                        <textarea name="Summary" class="form-control" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Kaydet</button>
+                    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,21 @@
+@model AddNewsletterSubscriberViewModel
+@{
+    ViewData["Title"] = "Yeni Abone Ekle";
+}
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-body">
+                <form asp-action="AddNewsletterSubscriber" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">E-posta</label>
+                        <input name="Email" type="email" class="form-control" />
+                    </div>
+                    <button type="submit" class="btn btn-primary">Kaydet</button>
+                    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

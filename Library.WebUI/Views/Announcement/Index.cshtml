@@ -1,0 +1,47 @@
+@model List<AnnouncementViewModel>
+@{
+    ViewData["Title"] = "Duyurular";
+}
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="card-title mb-0">Duyuru Listesi</h4>
+                    <a asp-action="AddAnnouncement" class="btn btn-primary">Yeni Duyuru Ekle</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Başlık</th>
+                                <th>İçerik</th>
+                                <th>Yayın Tarihi</th>
+                                <th>Görsel</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.AnnouncementID</td>
+                                    <td>@item.Title</td>
+                                    <td>@item.Content</td>
+                                    <td>@item.PublishDate.ToShortDateString()</td>
+                                    <td>@item.Image</td>
+                                    <td>
+                                        <a asp-action="UpdateAnnouncement" asp-route-id="@item.AnnouncementID" class="btn btn-sm btn-warning">Güncelle</a>
+                                        <a asp-action="DeleteAnnouncement" asp-route-id="@item.AnnouncementID" class="btn btn-sm btn-danger">Sil</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

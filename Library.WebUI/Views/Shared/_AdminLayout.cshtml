@@ -1,0 +1,130 @@
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>@ViewData["Title"] - Library Panel</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="~/adminweb/images/favicon.png" />
+    <link href="~/adminweb/css/style.css" rel="stylesheet" />
+</head>
+<body>
+    <div id="preloader">
+        <div class="loader">
+            <svg class="circular" viewBox="25 25 50 50">
+                <circle class="path" cx="50" cy="50" r="20" fill="none" stroke-width="3" stroke-miterlimit="10" />
+            </svg>
+        </div>
+    </div>
+
+    <div id="main-wrapper">
+
+        <div class="nav-header">
+            <div class="brand-logo">
+                <a asp-controller="Home" asp-action="Index">
+                    <span class="brand-title" style="font-weight:700;font-size:20px;">📚 Library Panel</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="header">
+            <div class="header-content clearfix">
+                <div class="nav-control">
+                    <div class="hamburger">
+                        <span class="toggle-icon"><i class="icon-menu"></i></span>
+                    </div>
+                </div>
+                <div class="header-left"></div>
+                <div class="header-right">
+                    <ul class="clearfix">
+                        <li class="icons dropdown">
+                            <div class="user-img c-pointer position-relative" data-toggle="dropdown">
+                                <span class="activity active"></span>
+                                <img src="~/adminweb/images/user/1.png" height="40" width="40" alt="" />
+                            </div>
+                            <div class="drop-down dropdown-profile animated fadeIn dropdown-menu">
+                                <div class="dropdown-content-heading">
+                                    @User.Identity?.Name
+                                </div>
+                                <div class="dropdown-content-body">
+                                    <ul>
+                                        <li>
+                                            <a asp-controller="Account" asp-action="Logout"><i class="icon-key"></i> <span>Çıkış Yap</span></a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="nk-sidebar">
+            <div class="nk-nav-scroll">
+                <ul class="metismenu" id="menu">
+                    <li class="nav-label">Menü</li>
+                    <li class="@(currentController == "Home" ? "mm-active" : "")">
+                        <a asp-controller="Home" asp-action="Index">
+                            <i class="icon-speedometer menu-icon"></i><span class="nav-text">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="@(currentController == "Book" ? "mm-active" : "")">
+                        <a asp-controller="Book" asp-action="Index">
+                            <i class="icon-book-open menu-icon"></i><span class="nav-text">Kitaplar</span>
+                        </a>
+                    </li>
+                    <li class="@(currentController == "Category" ? "mm-active" : "")">
+                        <a asp-controller="Category" asp-action="Index">
+                            <i class="icon-list menu-icon"></i><span class="nav-text">Kategoriler</span>
+                        </a>
+                    </li>
+                    <li class="@(currentController == "Member" ? "mm-active" : "")">
+                        <a asp-controller="Member" asp-action="Index">
+                            <i class="icon-people menu-icon"></i><span class="nav-text">Üyeler</span>
+                        </a>
+                    </li>
+                    <li class="@(currentController == "Announcement" ? "mm-active" : "")">
+                        <a asp-controller="Announcement" asp-action="Index">
+                            <i class="icon-bell menu-icon"></i><span class="nav-text">Duyurular</span>
+                        </a>
+                    </li>
+                    <li class="@(currentController == "NewsletterSubscriber" ? "mm-active" : "")">
+                        <a asp-controller="NewsletterSubscriber" asp-action="Index">
+                            <i class="icon-envelope menu-icon"></i><span class="nav-text">Bülten Aboneleri</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="content-body">
+            <div class="container-fluid mt-3">
+                <div class="row page-titles">
+                    <div class="col-md-6 align-self-center">
+                        <h4 class="text-themecolor">@ViewData["Title"]</h4>
+                    </div>
+                </div>
+
+                @RenderBody()
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="copyright">
+                <p>Library Panel</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/adminweb/plugins/common/common.min.js"></script>
+    <script src="~/adminweb/js/custom.min.js"></script>
+    <script src="~/adminweb/js/settings.js"></script>
+    <script src="~/adminweb/js/gleek.js"></script>
+    <script src="~/adminweb/js/styleSwitcher.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

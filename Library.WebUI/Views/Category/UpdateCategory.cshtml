@@ -1,0 +1,30 @@
+@model UpdateCategoryViewModel
+@{
+    ViewData["Title"] = "Kategori Güncelle";
+}
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-body">
+                <form asp-action="UpdateCategory" method="post">
+                    <input name="CategoryID" type="hidden" value="@Model.CategoryID" />
+                    <div class="mb-3">
+                        <label class="form-label">Ad</label>
+                        <input name="Name" class="form-control" value="@Model.Name" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Açıklama</label>
+                        <textarea name="Description" class="form-control" rows="3">@Model.Description</textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">İkon Sınıfı</label>
+                        <input name="IconClass" class="form-control" value="@Model.IconClass" />
+                    </div>
+                    <button type="submit" class="btn btn-primary">Güncelle</button>
+                    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

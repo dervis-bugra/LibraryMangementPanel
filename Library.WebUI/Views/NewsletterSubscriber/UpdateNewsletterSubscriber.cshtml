@@ -1,0 +1,22 @@
+@model UpdateNewsletterSubscriberViewModel
+@{
+    ViewData["Title"] = "Abone Güncelle";
+}
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-body">
+                <form asp-action="UpdateNewsletterSubscriber" method="post">
+                    <input name="NewsletterSubscriberID" type="hidden" value="@Model.NewsletterSubscriberID" />
+                    <div class="mb-3">
+                        <label class="form-label">E-posta</label>
+                        <input name="Email" type="email" class="form-control" value="@Model.Email" />
+                    </div>
+                    <button type="submit" class="btn btn-primary">Güncelle</button>
+                    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
