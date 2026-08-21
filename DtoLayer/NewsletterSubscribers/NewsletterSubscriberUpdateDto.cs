@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Library.DtoLayer.NewsletterSubscribers
 {
-    public class NewsletterSubsicriberUpdateDto
+    public class NewsletterSubscriberUpdateDto
     {
         [Required]
         public int NewsletterSubscriberID { get; set; }

@@ -3,6 +3,9 @@ using Library.WebUI.Models.Account;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
+using Newtonsoft.Json;
+using System.Text;
+using System.Security.Claims;
 
 namespace Library.WebUI.Controllers
 {
@@ -11,10 +14,12 @@ namespace Library.WebUI.Controllers
         public IActionResult AccessDenied() => View();
         private readonly UserManager<AppUser> _userManager;
         private readonly SignInManager<AppUser> _singInManager;
-        public AccountController(UserManager<AppUser> userManager , SignInManager<AppUser> signInManager) 
+        private readonly IHttpClientFactory _httpClientFactory;
+        public AccountController(UserManager<AppUser> userManager , SignInManager<AppUser> signInManager,IHttpClientFactory httpClientFactory) 
         {
             _singInManager = signInManager;
             _userManager = userManager;
+            _httpClientFactory = httpClientFactory;
         }
 
         
@@ -27,7 +32,7 @@ namespace Library.WebUI.Controllers
         return View();
         }
 
-        [HttpPost]
+        [HttpPost("Login")]
         public async Task<ActionResult> Register(RegisterViewModel model)
         {
             if (!ModelState.IsValid)
@@ -61,15 +66,40 @@ namespace Library.WebUI.Controllers
 
 
         [HttpPost]
-        public async Task<ActionResult> Login(LoginViewModel model) 
+        public async Task<ActionResult> Login(LoginViewModel model)
         {
-            var result = await _singInManager.PasswordSignInAsync(model.UserName, model.Password,model.RememberMe,lockoutOnFailure:false);
-            model.RememberMe = result.Succeeded;
+            if (!ModelState.IsValid) return View(model);
 
-            if (result.Succeeded) return RedirectToAction("Index","Home" );
-            else ModelState.AddModelError("","Kullanıcı adı veya şifresi hatalı");
-            return View(model);
+            var user = await _userManager.FindByNameAsync(model.UserName);
+
+            if (user == null) 
+            {
+                ModelState.AddModelError("", "Kullanıcı adı veya şifre hatalı");
+                return View(model); 
+            }
+            var passwordCheck = await _singInManager.CheckPasswordSignInAsync(user, model.Password, false);
+            if (!passwordCheck.Succeeded) 
+            {
+                ModelState.AddModelError("", "Kullanıcı adı veya şifre hatalı");
+                return View(model);
+            }
+            var client = _httpClientFactory.CreateClient("LibraryApi");
+            var loginContent = new StringContent(JsonConvert.SerializeObject(new {userName = model.UserName,password = model.Password}),Encoding.UTF8,"application/json");
+            var apiResponse = await client.PostAsync("Auth/Login", loginContent);
+            if (!apiResponse.IsSuccessStatusCode)
+            {
+                var errorBody = await apiResponse.Content.ReadAsStringAsync();
+                ModelState.AddModelError("", $"API girişi başarısız: {apiResponse.StatusCode} - {errorBody}");
+                return View(model);
+            }
+            var apiResult =  JsonConvert.DeserializeObject<dynamic>(await apiResponse.Content.ReadAsStringAsync());
+            string apiToken = apiResult.token;
+
+            var claims = new List<Claim> { new Claim("ApiToken",apiToken) };
+           await _singInManager.SignInWithClaimsAsync(user,model.RememberMe, claims);
+            return RedirectToAction("Index", "Home");
         }
+    
         public async Task<ActionResult> Logout()
         {
             await _singInManager.SignOutAsync();

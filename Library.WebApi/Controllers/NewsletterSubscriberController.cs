@@ -43,7 +43,7 @@ namespace Library.WebApi.Controllers
             return Ok();
         }
         [HttpPut]
-        public ActionResult UpdateNewsletterSubscriber(NewsletterSubsicriberUpdateDto subscriberDto)
+        public ActionResult UpdateNewsletterSubscriber(NewsletterSubscriberUpdateDto subscriberDto)
         {
             var subscriber = _mapper.Map<NewsletterSubscriber>(subscriberDto);
             _newsletterSubscriberService.TUpdate(subscriber);

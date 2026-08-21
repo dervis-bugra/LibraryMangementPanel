@@ -31,7 +31,7 @@ namespace Library.WebApi.Mapping
             
             CreateMap<NewsletterSubscriber, NewsletterSubscriberDto>();
             CreateMap<NewsletterSubscriberAddDto, NewsletterSubscriber>();
-            CreateMap<NewsletterSubsicriberUpdateDto,NewsletterSubscriber>();
+            CreateMap<NewsletterSubscriberUpdateDto,NewsletterSubscriber>();
 
 
         }
