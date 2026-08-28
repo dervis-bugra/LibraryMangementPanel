@@ -1,13 +1,17 @@
-﻿using System;
+﻿using Library.DataAccsessLayer.Context;
+using Library.DataAccsessLayer.Repository;
+using Library.EntityLayer.Entities;
+using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Library.EntityLayer.Entities;
 
 namespace Library.DataAccsessLayer.Abstarct
 {
     public interface IBookDal: IGenericDal<Book>
     {
+       List<Book> GetBooksWithCategory();
     }
 }

@@ -41,5 +41,10 @@ namespace Library.BusinessLayer.Concrete
         {
            return _bookDal.GetList();
         }
+        public List<Book> TGetBooksWithCategory()
+        {
+            
+        return _bookDal.GetBooksWithCategory();
+        }
     }
 }

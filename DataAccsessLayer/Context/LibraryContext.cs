@@ -21,5 +21,14 @@ namespace Library.DataAccsessLayer.Context
         public DbSet<Announcement> Announcements { get; set; }
         public DbSet<NewsletterSubscriber> NewsletterSubscribers { get; set; }
 
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<Book>()
+                .HasOne(b => b.Category)
+                .WithMany(c => c.Books)
+                .HasForeignKey(b => b.CategoryID)
+                .OnDelete(DeleteBehavior.Restrict);
+        }
+
     }
 }

@@ -1,7 +1,9 @@
-using Library.WebUI.Models.Books;
+ using Library.WebUI.Models.Books;
+using Library.WebUI.Models.Categories;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using System.Text;
 
 namespace Library.WebUI.Controllers
@@ -21,6 +23,7 @@ namespace Library.WebUI.Controllers
             var client = _httpClientFactory.CreateClient("LibraryApi");
             var responseMessage = await client.GetAsync("Book");
 
+
             if (responseMessage.IsSuccessStatusCode)
             {
                 var jsonData = await responseMessage.Content.ReadAsStringAsync();
@@ -31,7 +34,19 @@ namespace Library.WebUI.Controllers
         }
 
         [HttpGet]
-        public ActionResult AddBook() => View();
+        public async Task<ActionResult> AddBook() 
+        {
+            var client = _httpClientFactory.CreateClient("LibraryApi");
+            var responseMessage = await client.GetAsync("Category");
+            if (responseMessage.IsSuccessStatusCode)
+            {
+                var jsonData = await responseMessage.Content.ReadAsStringAsync();
+                var values =JsonConvert.DeserializeObject<List<CategoryViewModel>>(jsonData);
+                ViewBag.Categories = values;
+                return View();
+            }
+         return View();
+        }
 
         [HttpPost]
         public async Task<ActionResult> AddBook(AddBookViewModel model)
@@ -53,11 +68,14 @@ namespace Library.WebUI.Controllers
         {
             var client = _httpClientFactory.CreateClient("LibraryApi");
             var responseMessage = await client.GetAsync($"Book/{id}");
-
+            var categoryResponse = await client.GetAsync("Category");
             if (responseMessage.IsSuccessStatusCode)
             {
                 var jsonData = await responseMessage.Content.ReadAsStringAsync();
+                var categoryJsonData = await categoryResponse.Content.ReadAsStringAsync();
                 var value = JsonConvert.DeserializeObject<UpdateBookViewModel>(jsonData);
+                var categoryValue = JsonConvert.DeserializeObject<List<CategoryViewModel>>(categoryJsonData);
+                ViewBag.Categories = categoryValue;
                 return View(value);
             }
             return RedirectToAction("Index");

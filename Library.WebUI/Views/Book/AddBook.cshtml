@@ -17,8 +17,17 @@
                         <input name="Author" class="form-control" />
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">ISBN</label>
-                        <input name="ISBN" class="form-control" />
+                        <label class="form-label">Özet</label>
+                        <textarea name="Summary" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Kategoriler</label>
+                        <select name="CategoryID" class="form-control">
+                            @foreach(var item in ViewBag.Categories)
+                            {
+                                <option value="@item.CategoryID">@item.Name</option>
+                            }
+                        </select>
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Sayfa Sayısı</label>

@@ -17,6 +17,15 @@
                         <label class="form-label">Yazar</label>
                         <input name="Author" class="form-control" value="@Model.Author" />
                     </div>
+                     <div class="mb-3">
+                        <label class="form-label">Kategoriler</label>
+                        <select name="CategoryID" class="form-control">
+                            @foreach(var item in ViewBag.Categories)
+                            {
+                                <option value="@item.CategoryID" selected="@(item.CategoryID == Model.CategoryID)">@item.Name</option>
+                            }
+                        </select>
+                    </div>
                     <div class="mb-3">
                         <label class="form-label">ISBN</label>
                         <input name="ISBN" class="form-control" value="@Model.ISBN" />

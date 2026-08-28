@@ -10,5 +10,8 @@
         public int PublishYear { get; set; }
         public string? CoverImage { get; set; }
         public string? Summary { get; set; }
+
+        public int CategoryID { get; set; }
+        public string CategoryName { get; set; }
     }
 }

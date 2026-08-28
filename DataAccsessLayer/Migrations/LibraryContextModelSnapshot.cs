@@ -61,6 +61,9 @@ namespace Library.DataAccsessLayer.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("CategoryID")
+                        .HasColumnType("int");
+
                     b.Property<string>("CoverImage")
                         .HasColumnType("nvarchar(max)");
 
@@ -82,6 +85,8 @@ namespace Library.DataAccsessLayer.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("BookId");
+
+                    b.HasIndex("CategoryID");
 
                     b.ToTable("Books");
                 });
@@ -151,6 +156,22 @@ namespace Library.DataAccsessLayer.Migrations
                     b.HasKey("NewsletterSubscriberID");
 
                     b.ToTable("NewsletterSubscribers");
+                });
+
+            modelBuilder.Entity("Library.EntityLayer.Entities.Book", b =>
+                {
+                    b.HasOne("Library.EntityLayer.Entities.Category", "Category")
+                        .WithMany("Books")
+                        .HasForeignKey("CategoryID")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Category");
+                });
+
+            modelBuilder.Entity("Library.EntityLayer.Entities.Category", b =>
+                {
+                    b.Navigation("Books");
                 });
 #pragma warning restore 612, 618
         }

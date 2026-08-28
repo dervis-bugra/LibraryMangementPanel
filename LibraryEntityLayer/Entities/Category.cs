@@ -12,5 +12,6 @@ namespace Library.EntityLayer.Entities
         public string Name { get; set; }
         public string? Description { get; set; }
         public string? IconClass { get; set; }
+        public List<Book>? Books { get; set; }
     }
 }

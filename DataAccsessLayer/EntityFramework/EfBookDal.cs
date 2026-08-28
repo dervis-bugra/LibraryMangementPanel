@@ -2,6 +2,7 @@
 using Library.DataAccsessLayer.Context;
 using Library.DataAccsessLayer.Repository;
 using Library.EntityLayer.Entities;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,6 +15,11 @@ namespace Library.DataAccsessLayer.EntityFramework
     {
         public EfBookDal(LibraryContext context) : base(context)
         {
+        }
+
+        public List<Book> GetBooksWithCategory()
+        {
+            return _context.Books.Include(b => b.Category).ToList();
         }
     }
 }

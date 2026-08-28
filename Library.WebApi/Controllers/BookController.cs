@@ -24,7 +24,7 @@ namespace Library.WebApi.Controllers
         [HttpGet]
         public ActionResult GetAllBooks()
         {
-            var books = _bookService.TGetList();
+            var books = _bookService.TGetBooksWithCategory();
             var bookDtos = _mapper.Map<List<BookDto>>(books);
             return Ok(bookDtos);
         }

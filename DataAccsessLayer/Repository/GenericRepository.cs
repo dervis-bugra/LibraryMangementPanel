@@ -10,7 +10,7 @@ namespace Library.DataAccsessLayer.Repository
 {
     public class GenericRepository<T> : IGenericDal<T> where T : class
     {
-     private readonly LibraryContext _context;
+     protected readonly LibraryContext _context;
         public GenericRepository(LibraryContext context)
         {
             _context = context;
