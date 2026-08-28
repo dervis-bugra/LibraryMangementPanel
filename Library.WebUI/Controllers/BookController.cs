@@ -18,6 +18,24 @@ namespace Library.WebUI.Controllers
             _httpClientFactory = httpClientFactory;
         }
 
+        // Kategori dropdown'ini dolduran ortak yardimci metot.
+        // Kategoriler cekilemezse bos liste atanir; view her durumda calisir.
+        private async Task LoadCategoriesAsync()
+        {
+            var client = _httpClientFactory.CreateClient("LibraryApi");
+            var responseMessage = await client.GetAsync("Category");
+
+            if (responseMessage.IsSuccessStatusCode)
+            {
+                var jsonData = await responseMessage.Content.ReadAsStringAsync();
+                ViewBag.Categories = JsonConvert.DeserializeObject<List<CategoryViewModel>>(jsonData);
+            }
+            else
+            {
+                ViewBag.Categories = new List<CategoryViewModel>();
+            }
+        }
+
         public async Task<ActionResult> Index()
         {
             var client = _httpClientFactory.CreateClient("LibraryApi");
@@ -34,18 +52,10 @@ namespace Library.WebUI.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult> AddBook() 
+        public async Task<ActionResult> AddBook()
         {
-            var client = _httpClientFactory.CreateClient("LibraryApi");
-            var responseMessage = await client.GetAsync("Category");
-            if (responseMessage.IsSuccessStatusCode)
-            {
-                var jsonData = await responseMessage.Content.ReadAsStringAsync();
-                var values =JsonConvert.DeserializeObject<List<CategoryViewModel>>(jsonData);
-                ViewBag.Categories = values;
-                return View();
-            }
-         return View();
+            await LoadCategoriesAsync();
+            return View();
         }
 
         [HttpPost]
@@ -60,6 +70,9 @@ namespace Library.WebUI.Controllers
             {
                 return RedirectToAction("Index");
             }
+
+            ModelState.AddModelError("", "Kitap eklenemedi. Alanlari kontrol edin.");
+            await LoadCategoriesAsync();
             return View(model);
         }
 
@@ -68,14 +81,12 @@ namespace Library.WebUI.Controllers
         {
             var client = _httpClientFactory.CreateClient("LibraryApi");
             var responseMessage = await client.GetAsync($"Book/{id}");
-            var categoryResponse = await client.GetAsync("Category");
+
             if (responseMessage.IsSuccessStatusCode)
             {
                 var jsonData = await responseMessage.Content.ReadAsStringAsync();
-                var categoryJsonData = await categoryResponse.Content.ReadAsStringAsync();
                 var value = JsonConvert.DeserializeObject<UpdateBookViewModel>(jsonData);
-                var categoryValue = JsonConvert.DeserializeObject<List<CategoryViewModel>>(categoryJsonData);
-                ViewBag.Categories = categoryValue;
+                await LoadCategoriesAsync();
                 return View(value);
             }
             return RedirectToAction("Index");
@@ -93,6 +104,9 @@ namespace Library.WebUI.Controllers
             {
                 return RedirectToAction("Index");
             }
+
+            ModelState.AddModelError("", "Kitap guncellenemedi. Alanlari kontrol edin.");
+            await LoadCategoriesAsync();
             return View(model);
         }
 
