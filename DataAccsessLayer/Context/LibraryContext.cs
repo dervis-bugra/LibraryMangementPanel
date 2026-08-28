@@ -20,6 +20,7 @@ namespace Library.DataAccsessLayer.Context
         public DbSet<Member> Members { get; set; }
         public DbSet<Announcement> Announcements { get; set; }
         public DbSet<NewsletterSubscriber> NewsletterSubscribers { get; set; }
+        public DbSet<Borrow> Borrows { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -28,6 +29,17 @@ namespace Library.DataAccsessLayer.Context
                 .WithMany(c => c.Books)
                 .HasForeignKey(b => b.CategoryID)
                 .OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<Borrow>()
+                .HasOne(b=>b.Book)
+                .WithMany(c=>c.Borrows)
+                .HasForeignKey(b=>b.BookId)
+                .OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<Borrow>()
+                .HasOne(b=>b.Member)
+                .WithMany(c=>c.Borrows)
+                .HasForeignKey(b=> b.MemberID)  
+                .OnDelete(DeleteBehavior.Restrict);
+
         }
 
     }

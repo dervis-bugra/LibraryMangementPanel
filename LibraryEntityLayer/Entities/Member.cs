@@ -13,5 +13,6 @@ namespace Library.EntityLayer.Entities
         public string Email { get; set; }
         public string? Phone { get; set; }
         public DateTime MembershipDate { get; set; }
+        public List<Borrow>? Borrows { get; set; }
     }
 }

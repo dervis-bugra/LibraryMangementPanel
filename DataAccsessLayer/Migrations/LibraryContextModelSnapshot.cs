@@ -91,6 +91,38 @@ namespace Library.DataAccsessLayer.Migrations
                     b.ToTable("Books");
                 });
 
+            modelBuilder.Entity("Library.EntityLayer.Entities.Borrow", b =>
+                {
+                    b.Property<int>("BorrowId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("BorrowId"));
+
+                    b.Property<int>("BookId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("BorrowDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DueDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("MemberID")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("ReturnDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("BorrowId");
+
+                    b.HasIndex("BookId");
+
+                    b.HasIndex("MemberID");
+
+                    b.ToTable("Borrows");
+                });
+
             modelBuilder.Entity("Library.EntityLayer.Entities.Category", b =>
                 {
                     b.Property<int>("CategoryID")
@@ -169,9 +201,38 @@ namespace Library.DataAccsessLayer.Migrations
                     b.Navigation("Category");
                 });
 
+            modelBuilder.Entity("Library.EntityLayer.Entities.Borrow", b =>
+                {
+                    b.HasOne("Library.EntityLayer.Entities.Book", "Book")
+                        .WithMany("Borrows")
+                        .HasForeignKey("BookId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Library.EntityLayer.Entities.Member", "Member")
+                        .WithMany("Borrows")
+                        .HasForeignKey("MemberID")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Book");
+
+                    b.Navigation("Member");
+                });
+
+            modelBuilder.Entity("Library.EntityLayer.Entities.Book", b =>
+                {
+                    b.Navigation("Borrows");
+                });
+
             modelBuilder.Entity("Library.EntityLayer.Entities.Category", b =>
                 {
                     b.Navigation("Books");
+                });
+
+            modelBuilder.Entity("Library.EntityLayer.Entities.Member", b =>
+                {
+                    b.Navigation("Borrows");
                 });
 #pragma warning restore 612, 618
         }
