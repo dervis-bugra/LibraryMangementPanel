@@ -61,6 +61,9 @@ builder.Services.AddScoped<IMemberService, MemberManager>();
 builder.Services.AddScoped<INewsletterSubscriberDal,EfNewletterSubscriberDal>();
 builder.Services.AddScoped<INewsletterSubscriberService,NewsletterSubscriberManager >();
 
+builder.Services.AddScoped<IBorrowDal,EfBorrowDal>();
+builder.Services.AddScoped<IBorrowService,BorrowManager>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

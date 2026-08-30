@@ -5,6 +5,7 @@ using Library.DtoLayer.NewsletterSubscribers;
 using Library.DtoLayer.Members;
 using Library.DtoLayer.Books;
 using Library.DtoLayer.Categorys;
+using Library.DtoLayer.Borrows;
 
 
 namespace Library.WebApi.Mapping
@@ -32,6 +33,10 @@ namespace Library.WebApi.Mapping
             CreateMap<NewsletterSubscriber, NewsletterSubscriberDto>();
             CreateMap<NewsletterSubscriberAddDto, NewsletterSubscriber>();
             CreateMap<NewsletterSubscriberUpdateDto,NewsletterSubscriber>();
+
+            CreateMap<Borrow,BorrowDto>();
+            CreateMap<BorrowAddDto, Borrow>();
+          
 
 
         }
