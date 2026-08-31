@@ -11,10 +11,8 @@ namespace Library.DataAccsessLayer.Context
 {
     public class LibraryContext : DbContext
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            optionsBuilder.UseSqlServer("server=DESKTOP-2CN9UL7\\SQLEXPRESS;initial catalog=LibraryDb;integrated security=true;TrustServerCertificate=true");
-        }
+       public LibraryContext(DbContextOptions<LibraryContext> options) : base(options) { }
+    
         public DbSet<Book> Books { get; set; }
         public DbSet<Category> Categories { get; set; }
         public DbSet<Member> Members { get; set; }

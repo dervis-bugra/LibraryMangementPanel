@@ -2,6 +2,7 @@ using Library.DataAccsessLayer.Context;
 using Library.EntityLayer.Identity;
 using Library.WebUI.Handlers;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,7 +17,11 @@ builder.Services.AddHttpClient("LibraryApi", opt =>
     opt.BaseAddress = new Uri("http://localhost:5164/api/");
 }).AddHttpMessageHandler<JwtForwardingHandler>();
 
-builder.Services.AddDbContext<IdentityContext>();
+
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+
+builder.Services.AddDbContext<IdentityContext>(options =>
+    options.UseSqlServer(connectionString));
 
 builder.Services.AddIdentity<AppUser, AppRole>()
     .AddEntityFrameworkStores<IdentityContext>()
