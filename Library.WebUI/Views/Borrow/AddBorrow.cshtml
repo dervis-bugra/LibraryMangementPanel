@@ -1,0 +1,39 @@
+@model AddBorrowViewModel
+@{
+    ViewData["Title"] = "Yeni Ödünç Ver";
+}
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-body">
+                <form asp-action="AddBorrow" method="post">
+                    <div asp-validation-summary="All" class="text-danger"></div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Kitap</label>
+                        <select name="BookId" class="form-control">
+                            @foreach (var item in ViewBag.Books)
+                            {
+                                <option value="@item.BookId">@item.Title</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Üye</label>
+                        <select name="MemberId" class="form-control">
+                            @foreach (var item in ViewBag.Members)
+                            {
+                                <option value="@item.MemberID">@item.FullName</option>
+                            }
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Ödünç Ver</button>
+                    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

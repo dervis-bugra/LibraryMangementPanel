@@ -1,0 +1,76 @@
+@model List<BorrowViewModel>
+@{
+    ViewData["Title"] = "Ödünç İşlemleri";
+}
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-body">
+
+                @if (TempData["Hata"] != null)
+                {
+                    <div class="alert alert-danger">@TempData["Hata"]</div>
+                }
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="card-title mb-0">Ödünç Kayıtları</h4>
+                    <a asp-action="AddBorrow" class="btn btn-primary">Yeni Ödünç Ver</a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Kitap</th>
+                                <th>Üye</th>
+                                <th>Ödünç Tarihi</th>
+                                <th>Son İade Tarihi</th>
+                                <th>Durum</th>
+                                <th>İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.BorrowId</td>
+                                    <td>@item.BookTitle</td>
+                                    <td>@item.MemberFullName</td>
+                                    <td>@item.BorrowDate.ToShortDateString()</td>
+                                    <td>@item.DueDate.ToShortDateString()</td>
+                                    <td>
+                                        @if (item.ReturnDate == null)
+                                        {
+                                            @if (item.DueDate < DateTime.Now)
+                                            {
+                                                <span class="badge badge-danger">Gecikmiş</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge badge-warning">Ödünçte</span>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-success">
+                                                İade edildi (@item.ReturnDate.Value.ToShortDateString())
+                                            </span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (item.ReturnDate == null)
+                                        {
+                                            <a asp-action="ReturnBook" asp-route-id="@item.BorrowId" class="btn btn-sm btn-success">İade Al</a>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

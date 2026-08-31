@@ -87,6 +87,11 @@
                             <i class="icon-people menu-icon"></i><span class="nav-text">Üyeler</span>
                         </a>
                     </li>
+                    <li class="@(currentController == "Borrow" ? "mm-active" : "")">
+                        <a asp-controller="Borrow" asp-action="Index">
+                            <i class="icon-share-alt menu-icon"></i><span class="nav-text">Ödünç İşlemleri</span>
+                        </a>
+                    </li>
                     <li class="@(currentController == "Announcement" ? "mm-active" : "")">
                         <a asp-controller="Announcement" asp-action="Index">
                             <i class="icon-bell menu-icon"></i><span class="nav-text">Duyurular</span>
