@@ -17,29 +17,29 @@ namespace Library.BusinessLayer.Concrete
         {
             _newsletterSubscriberDal = newsletterSubscriberDal;
         }
-        public void TDelete(NewsletterSubscriber t)
+        public async Task TDeleteAsync(NewsletterSubscriber t)
         {
-            _newsletterSubscriberDal.Delete(t);
+            await _newsletterSubscriberDal.DeleteAsync(t);
         }
 
-        public NewsletterSubscriber TGetById(int id)
+        public async Task <NewsletterSubscriber> TGetByIdAsync(int id)
         {
-            return _newsletterSubscriberDal.GetById(id);
+            return await _newsletterSubscriberDal.GetByIdAsync(id);
         }
 
-        public List<NewsletterSubscriber> TGetList()
+        public async Task<List<NewsletterSubscriber>> TGetListAsync()
         {
-            return _newsletterSubscriberDal.GetList();
+            return await _newsletterSubscriberDal.GetListAsync();
         }
 
-        public void TInsert(NewsletterSubscriber t)
+        public async Task TInsertAsync(NewsletterSubscriber t)
         {
-            _newsletterSubscriberDal.Insert(t);
+            await _newsletterSubscriberDal.InsertAsync(t);
         }
 
-        public void TUpdate(NewsletterSubscriber t)
+        public async Task TUpdateAsync(NewsletterSubscriber t)
         {
-            _newsletterSubscriberDal.Update(t);
+            await _newsletterSubscriberDal.UpdateAsync(t);
         }
     }
 }

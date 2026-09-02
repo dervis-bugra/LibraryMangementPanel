@@ -17,29 +17,29 @@ namespace Library.BusinessLayer.Concrete
         {
             _announcementDal = announcementDal;
         }
-        public void TDelete(Announcement t)
+        public async Task TDeleteAsync(Announcement t)
         {
-           _announcementDal.Delete(t);
+          await _announcementDal.DeleteAsync(t);
         }
 
-        public Announcement TGetById(int id)
+        public async Task<Announcement> TGetByIdAsync(int id)
         {
-           return _announcementDal.GetById(id);
+           return await _announcementDal.GetByIdAsync(id);
         }
 
-        public List<Announcement> TGetList()
+        public async  Task<List<Announcement>> TGetListAsync()
         {
-            return _announcementDal.GetList();
+            return await _announcementDal.GetListAsync();
         }
 
-        public void TInsert(Announcement t)
+        public async Task TInsertAsync(Announcement t)
         {
-            _announcementDal.Insert(t);
+            await _announcementDal.InsertAsync(t);
         }
 
-        public void TUpdate(Announcement t)
+        public async Task TUpdateAsync(Announcement t)
         {
-            _announcementDal.Update(t);
+           await _announcementDal.UpdateAsync(t);
         }
     }
 }

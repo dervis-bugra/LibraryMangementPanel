@@ -17,34 +17,34 @@ namespace Library.BusinessLayer.Concrete
         {
             _bookDal = bookDal;
         }
-        public void TInsert(Book t)
+        public async Task TInsertAsync(Book t)
         {
-           _bookDal.Insert(t);
+          await _bookDal.InsertAsync(t);
            
         }
-        public void TUpdate(Book t)
+        public async Task TUpdateAsync(Book t)
         {
-            _bookDal.Update(t);
+            await _bookDal.UpdateAsync(t);
            
         }
-        public void TDelete(Book t)
+        public async Task TDeleteAsync(Book t)
         {
-            _bookDal.Delete(t);
+            await _bookDal.DeleteAsync(t);
             
         }
-        public Book TGetById(int id)
+        public async Task<Book> TGetByIdAsync(int id)
         {
-            return _bookDal.GetById(id);
+            return await _bookDal.GetByIdAsync(id);
         }
 
-        public List<Book> TGetList()
+        public async Task<List<Book>> TGetListAsync()
         {
-           return _bookDal.GetList();
+            return await _bookDal.GetListAsync();
         }
-        public List<Book> TGetBooksWithCategory()
+        public async Task<List<Book>> TGetBooksWithCategoryAsync()
         {
             
-        return _bookDal.GetBooksWithCategory();
+        return await _bookDal.GetBooksWithCategoryAsync();
         }
     }
 }

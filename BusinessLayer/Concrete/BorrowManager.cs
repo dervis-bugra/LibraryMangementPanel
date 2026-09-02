@@ -14,47 +14,47 @@ namespace Library.BusinessLayer.Concrete
         private readonly IBorrowDal _borrowDal;
 
        public BorrowManager (IBorrowDal borrowDal) {_borrowDal = borrowDal;}
-        public void TDelete(Borrow t)
+        public async Task TDeleteAsync(Borrow t)
         {
-            _borrowDal.Delete(t);
+            await _borrowDal.DeleteAsync(t);
         }
 
-        public Borrow TGetById(int id)
+        public async Task<Borrow> TGetByIdAsync(int id)
         {
-            return _borrowDal.GetById(id);
+            return await _borrowDal.GetByIdAsync(id);
         }
 
-        public List<Borrow> TGetList()
+        public async  Task<List<Borrow>> TGetListAsync()
         {
-            return _borrowDal.GetList();
+            return await _borrowDal.GetListAsync();
         }
 
-        public void TInsert(Borrow t)
+        public async Task TInsertAsync(Borrow t)
         {
-            _borrowDal.Insert(t);
+         await _borrowDal.InsertAsync(t);
         }
 
-        public void TUpdate(Borrow t)
+        public async Task TUpdateAsync(Borrow t)
         {
-           _borrowDal.Update(t);
+           await _borrowDal.UpdateAsync(t);
         }
-        public List<Borrow> TGetBorrowsWithDetails()
+        public async Task<List<Borrow>> TGetBorrowsWithDetailsAsync()
         {
-            return _borrowDal.GetBorrowsWithDetails();
+            return await _borrowDal.GetBorrowsWithDetailsAsync();
         }
-        public void TBorrowBook(Borrow borrow)
+        public async Task TBorrowBookAsync(Borrow borrow)
         {
-            var value = _borrowDal.GetActiveBorrowByBook(borrow.BookId);
+            var value =await _borrowDal.GetActiveBorrowByBookAsync(borrow.BookId);
 
             if (value != null)  throw new Exception("bu kitap şu an ödünç alınmış durumda"); 
             borrow.BorrowDate = DateTime.Now;
             borrow.DueDate = DateTime.Now.AddDays(15);
             borrow.ReturnDate = null;
-            _borrowDal.Insert(borrow);
+            await _borrowDal.InsertAsync(borrow);
         }
-        public void TReturnBook(int borrowId)
+        public async Task TReturnBookAsync(int borrowId)
         {
-            var idvalue = _borrowDal.GetById(borrowId);
+            var idvalue = await _borrowDal.GetByIdAsync(borrowId);
 
             if (idvalue == null) throw new Exception("kayit bulunamadi");
 
@@ -64,7 +64,7 @@ namespace Library.BusinessLayer.Concrete
 
             idvalue.ReturnDate = DateTime.Now;
 
-            _borrowDal.Update(idvalue);
+            await _borrowDal.UpdateAsync(idvalue);
         }
     }
 }

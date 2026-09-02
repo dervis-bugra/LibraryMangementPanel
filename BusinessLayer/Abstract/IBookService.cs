@@ -9,6 +9,6 @@ namespace Library.BusinessLayer.Abstract
 {
     public interface IBookService : IGenericService<Book>
     {
-        List<Book> TGetBooksWithCategory();
+        Task<List<Book>> TGetBooksWithCategoryAsync();
     }
 }

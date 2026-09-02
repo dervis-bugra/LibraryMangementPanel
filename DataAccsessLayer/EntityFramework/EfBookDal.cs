@@ -17,9 +17,9 @@ namespace Library.DataAccsessLayer.EntityFramework
         {
         }
 
-        public List<Book> GetBooksWithCategory()
+        public async Task<List<Book>> GetBooksWithCategoryAsync()
         {
-            return _context.Books.Include(b => b.Category).ToList();
+            return await _context.Books.Include(b => b.Category).ToListAsync();
         }
     }
 }

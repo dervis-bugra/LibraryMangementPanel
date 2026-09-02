@@ -10,9 +10,9 @@ namespace Library.BusinessLayer.Abstract
 {
     public interface IBorrowService : IGenericService<Borrow>
     {
-        List<Borrow> TGetBorrowsWithDetails();
-        void  TBorrowBook(Borrow borrow);
+        Task<List<Borrow>> TGetBorrowsWithDetailsAsync();
+        Task TBorrowBookAsync(Borrow borrow);
      
-        void TReturnBook(int borrowId);
+        Task TReturnBookAsync(int borrowId);
     }
 }

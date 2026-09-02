@@ -22,46 +22,46 @@ namespace Library.WebApi.Controllers
         }
 
         [HttpGet]
-        public ActionResult GetAllBooks()
+        public async Task<ActionResult> GetAllBooksAsync()
         {
-            var books = _bookService.TGetBooksWithCategory();
+            var books = await _bookService.TGetBooksWithCategoryAsync();
             var bookDtos = _mapper.Map<List<BookDto>>(books);
             return Ok(bookDtos);
         }
 
         [HttpGet("{id}")]
-        public ActionResult GetBook(int id)
+        public async Task<ActionResult> GetBookAsync(int id)
         {
-            var book = _bookService.TGetById(id);
+            var book = await _bookService.TGetByIdAsync(id);
             var bookDto = _mapper.Map<BookDto>(book);
             return Ok(bookDto);
         }
 
         [HttpPost]
-        public ActionResult AddBook(BookAddDto bookAddDto)
+        public async Task<ActionResult> AddBookAsync(BookAddDto bookAddDto)
         {
             var book = _mapper.Map<Book>(bookAddDto);
-            _bookService.TInsert(book);
+            await _bookService.TInsertAsync(book);
             return Ok();
         }
 
         [HttpPut]
-        public ActionResult UpdateBook(BookUpdateDto bookUpdateDto)
+        public async Task<ActionResult> UpdateBookAsync(BookUpdateDto bookUpdateDto)
         {
             var book = _mapper.Map<Book>(bookUpdateDto);
-            _bookService.TUpdate(book);
+            await _bookService.TUpdateAsync(book);
             return Ok();
         }
 
         [HttpDelete("{id}")]
-        public ActionResult DeleteBook(int id)
+        public async Task<ActionResult> DeleteBookAsync(int id)
         {
-            var book = _bookService.TGetById(id);
+            var book = await _bookService.TGetByIdAsync(id);
             if (book == null)
             {
                 return NotFound();
             }
-            _bookService.TDelete(book);
+            await _bookService.TDeleteAsync(book);
             return Ok();
         }
     }

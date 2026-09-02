@@ -24,43 +24,43 @@ namespace Library.WebApi.Controllers
             _mapper = mapper;
         }
         [HttpGet]
-        public ActionResult GetAllCategories()
+        public async Task<ActionResult> GetAllCategoriesAsync()
         {
           
-            var categories = _categoryService.TGetList();
+            var categories = await _categoryService.TGetListAsync();
             var categoryDto = _mapper.Map < List < CategoryDto >>(categories);
             return Ok(categoryDto);
         }
         [HttpGet("{id}")]
-        public ActionResult GetCategory(int id)
+        public async Task<ActionResult> GetCategoryAsync(int id)
         {
-            var category = _categoryService.TGetById(id);
+            var category = await _categoryService.TGetByIdAsync(id);
             var categoryDto = _mapper.Map< CategoryDto > (category);
             return Ok(categoryDto);
         }
         [HttpPost]
-        public ActionResult AddCategory(CategoryAddDto categoryDto)
+        public async Task<ActionResult> AddCategoryAsync(CategoryAddDto categoryDto)
         {
             var category= _mapper.Map<Category>(categoryDto);
-            _categoryService.TInsert(category);
+            await _categoryService.TInsertAsync(category);
             return Ok();
         }
         [HttpPut]
-        public ActionResult UpdateCategory(CategoryUpdateDto categoryDto)
+        public async Task<ActionResult> UpdateCategoryAsync(CategoryUpdateDto categoryDto)
         {
             var category = _mapper.Map< Category >(categoryDto); 
-            _categoryService.TUpdate(category);
+            await _categoryService.TUpdateAsync(category);
             return Ok();
         }
         [HttpDelete("{id}")]
-        public ActionResult DeleteCategory(int id)
+        public async Task<ActionResult> DeleteCategoryAsync(int id)
         {
-            var category = _categoryService.TGetById(id);
+            var category = await _categoryService.TGetByIdAsync(id);
             if (category == null)
             {
                 return NotFound();
             }
-            _categoryService.TDelete(category);
+            await _categoryService.TDeleteAsync(category);
             return Ok();
         }
     }

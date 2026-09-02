@@ -23,42 +23,42 @@ namespace Library.WebApi.Controllers
             _mapper = mapper;
         }
         [HttpGet]
-        public ActionResult GetAllAnnouncments()
+        public async Task<ActionResult> GetAllAnnouncmentsAsync()
         {
-            var announcments = _announcmentService.TGetList();
+            var announcments = await _announcmentService.TGetListAsync();
             var announcementDto = _mapper.Map < List<AnnouncementDto>>(announcments);
             return Ok(announcementDto);
         }
         [HttpGet("{id}")]
-        public ActionResult GetAnnouncment(int id)
+        public async Task <ActionResult> GetAnnouncmentAsync(int id)
         {
-            var announcment = _announcmentService.TGetById(id);
+            var announcment = await _announcmentService.TGetByIdAsync(id);
             var announcementDto = _mapper.Map<AnnouncementDto>(announcment);
             return Ok(announcementDto);
         }
         [HttpPost]
-        public ActionResult AddAnnouncment(AnnouncementAddDto announcmentdto)
+        public async Task<ActionResult> AddAnnouncmentAsync(AnnouncementAddDto announcmentdto)
         {
             var announcement = _mapper.Map<Announcement>(announcmentdto);
-            _announcmentService.TInsert(announcement);
+            await _announcmentService.TInsertAsync(announcement);
             return Ok();
         }
         [HttpPut]
-        public ActionResult UpdateAnnouncment(AnnouncementUpdateDto announcmentUpdateDto)
+        public async Task<ActionResult> UpdateAnnouncmentAsync(AnnouncementUpdateDto announcmentUpdateDto)
         {
             var announcment = _mapper.Map<Announcement>(announcmentUpdateDto);
-            _announcmentService.TUpdate(announcment);
+            await _announcmentService.TUpdateAsync(announcment);
             return Ok();
         }
         [HttpDelete("{id}")]
-        public ActionResult DeleteAnnouncment(int id)
+        public async Task<ActionResult> DeleteAnnouncmentAsync(int id)
         {
-            var announcment = _announcmentService.TGetById(id);
+            var announcment = await _announcmentService.TGetByIdAsync(id);
             if (announcment == null)
             {
                 return NotFound();
             }
-            _announcmentService.TDelete(announcment);
+            await _announcmentService.TDeleteAsync(announcment);
             return Ok();
         }
     

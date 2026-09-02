@@ -15,14 +15,14 @@ namespace Library.DataAccsessLayer.EntityFramework
     {
         public EfBorrowDal(LibraryContext context) : base(context) { }
 
-        public List<Borrow> GetBorrowsWithDetails()
+        public async Task<List<Borrow>> GetBorrowsWithDetailsAsync()
         {
-            return _context.Borrows.Include(b => b.Book).Include(b=>b.Member).ToList();
+            return await _context.Borrows.Include(b => b.Book).Include(b=>b.Member).ToListAsync();
         }
-        public Borrow? GetActiveBorrowByBook(int bookId)
+        public async Task<Borrow?> GetActiveBorrowByBookAsync(int bookId)
         {
-            return _context.Borrows
-                .FirstOrDefault(x => x.BookId == bookId && x.ReturnDate == null);
+            return await _context.Borrows
+                .FirstOrDefaultAsync(x => x.BookId == bookId && x.ReturnDate == null);
         }
     }
 }

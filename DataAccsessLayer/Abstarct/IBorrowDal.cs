@@ -9,7 +9,7 @@ namespace Library.DataAccsessLayer.Abstarct
 {
     public interface IBorrowDal : IGenericDal<Borrow>
     {
-        List<Borrow> GetBorrowsWithDetails();
-        Borrow? GetActiveBorrowByBook(int bookId);
+        Task<List<Borrow>> GetBorrowsWithDetailsAsync();
+        Task<Borrow?> GetActiveBorrowByBookAsync(int bookId);
     }
 }

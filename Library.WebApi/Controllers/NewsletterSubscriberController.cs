@@ -22,42 +22,42 @@ namespace Library.WebApi.Controllers
             _mapper = mapper;
         }
         [HttpGet]
-        public ActionResult GetAllNewsletterSubscribers()
+        public async Task<ActionResult> GetAllNewsletterSubscribersAsync()
         {
-            var subscribers = _newsletterSubscriberService.TGetList();
+            var subscribers = await _newsletterSubscriberService.TGetListAsync();
             var subscriberDto = _mapper.Map<List<NewsletterSubscriberDto>>(subscribers);
             return Ok(subscriberDto);
         }
         [HttpGet("{id}")]
-        public ActionResult GetNewsletterSubscriber(int id)
+        public async Task<ActionResult> GetNewsletterSubscriberAsync(int id)
         {
-            var subscriber = _newsletterSubscriberService.TGetById(id);
+            var subscriber = await _newsletterSubscriberService.TGetByIdAsync(id);
             var subscriberDto = _mapper.Map<NewsletterSubscriberDto>(subscriber);
             return Ok(subscriberDto);
         }
         [HttpPost]
-        public ActionResult AddNewsletterSubscriber(NewsletterSubscriberAddDto subscriberDto)
+        public async Task<ActionResult> AddNewsletterSubscriberAsync(NewsletterSubscriberAddDto subscriberDto)
         {
             var subscriber = _mapper.Map<NewsletterSubscriber>(subscriberDto);
-            _newsletterSubscriberService.TInsert(subscriber);
+            await _newsletterSubscriberService.TInsertAsync(subscriber);
             return Ok();
         }
         [HttpPut]
-        public ActionResult UpdateNewsletterSubscriber(NewsletterSubscriberUpdateDto subscriberDto)
+        public async Task<ActionResult> UpdateNewsletterSubscriberAsync(NewsletterSubscriberUpdateDto subscriberDto)
         {
             var subscriber = _mapper.Map<NewsletterSubscriber>(subscriberDto);
-            _newsletterSubscriberService.TUpdate(subscriber);
+            await _newsletterSubscriberService.TUpdateAsync(subscriber);
             return Ok();
         }
         [HttpDelete("{id}")]
-        public ActionResult DeleteNewsletterSubscriber(int id)
+        public async Task<ActionResult> DeleteNewsletterSubscriberAsync(int id)
         {
-            var subscriber = _newsletterSubscriberService.TGetById(id);
+            var subscriber = await _newsletterSubscriberService.TGetByIdAsync(id);
             if (subscriber == null)
             {
                 return NotFound();
             }
-            _newsletterSubscriberService.TDelete(subscriber);
+            await _newsletterSubscriberService.TDeleteAsync(subscriber);
             return Ok();
         }
     }

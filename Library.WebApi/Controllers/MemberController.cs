@@ -23,43 +23,43 @@ namespace Library.WebApi.Controllers
             _mapper = mapper;
         }
         [HttpGet]
-        public ActionResult GetAllMembers()
+        public async Task<ActionResult> GetAllMembers()
         {
 
-            var members = _memberService.TGetList();
+            var members = await _memberService.TGetListAsync();
             var memberDto = _mapper.Map<List<MemberDto>>(members);
             return Ok(memberDto);
         }
         [HttpGet("{id}")]
-        public ActionResult GetMember(int id)
+        public async Task<ActionResult> GetMemberAsync(int id)
         {
-            var member = _memberService.TGetById(id);
+            var member = await _memberService.TGetByIdAsync(id);
             var memberDto = _mapper.Map<MemberDto>(member);
             return Ok(memberDto);
         }
         [HttpPost]
-        public ActionResult AddMember(MemberAddDto memberDto)
+        public async Task<ActionResult> AddMemberAsync(MemberAddDto memberDto)
         {
             var member = _mapper.Map<Member>(memberDto);
-            _memberService.TInsert(member);
+            await _memberService.TInsertAsync(member);
             return Ok();
         }
         [HttpPut]
-        public ActionResult UpdateMember(MemberUpdateDto memberDto)
+        public async Task<ActionResult> UpdateMemberAsync(MemberUpdateDto memberDto)
         {
             var member = _mapper.Map<Member>(memberDto);
-            _memberService.TUpdate(member);
+            await _memberService.TUpdateAsync(member);
             return Ok();
         }
         [HttpDelete("{id}")]
-        public ActionResult DeleteMember(int id) { 
-             var member = _memberService.TGetById(id);
+        public async Task<ActionResult> DeleteMemberAsync(int id) { 
+             var member = await _memberService.TGetByIdAsync(id);
             if (member == null) { 
             return NotFound();
             }
             else
             {
-                _memberService.TDelete(member);
+                await _memberService.TDeleteAsync(member);
                 return Ok();
             }
         }

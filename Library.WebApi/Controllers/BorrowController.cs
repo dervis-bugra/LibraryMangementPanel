@@ -23,27 +23,27 @@ namespace Library.WebApi.Controllers
         }
 
         [HttpGet]
-        public IActionResult GetAllBorrows() 
+        public async Task<IActionResult> GetAllBorrowsAsync() 
         {
-            var borrows = _borrowService.TGetBorrowsWithDetails();
+            var borrows = await _borrowService.TGetBorrowsWithDetailsAsync();
             var borrowsDto = _mapper.Map<List<BorrowDto>>(borrows);
             return Ok(borrowsDto);
 
         }
         [HttpGet("{id}")]
-        public IActionResult GetBorrow(int id) 
+        public async Task <IActionResult> GetBorrowAsync(int id) 
         {
-            var borrows = _borrowService.TGetById(id);
+            var borrows = await _borrowService.TGetByIdAsync(id);
             var borrowsDto = _mapper.Map<BorrowDto>(borrows);
             return Ok(borrowsDto);
         }
         [HttpPost]
-        public ActionResult AddBorrow(BorrowAddDto borrowAddDto)
+        public async Task<ActionResult> AddBorrowAsync(BorrowAddDto borrowAddDto)
         {
             var borrowsDto = _mapper.Map<Borrow>(borrowAddDto);
             try
             {
-                _borrowService.TBorrowBook(borrowsDto);
+               await _borrowService.TBorrowBookAsync(borrowsDto);
             }
             catch (Exception ex) 
             { 
@@ -55,22 +55,22 @@ namespace Library.WebApi.Controllers
         }
         [HttpPut("Return/{id}")]
 
-        public ActionResult ReturnBook(int id)
+        public async Task <ActionResult> ReturnBookAsync(int id)
         {
             
             try 
             {
-                _borrowService.TReturnBook(id);
+                await _borrowService.TReturnBookAsync(id);
             }
             catch (Exception ex) { return BadRequest(ex.Message); }
             return Ok();
         }
         [HttpDelete("{id}")]
-        public ActionResult DeleteBorrow(int id) 
+        public async Task<ActionResult> DeleteBorrowAsync(int id) 
         {
-            var borrows = _borrowService.TGetById(id);
+            var borrows = await _borrowService.TGetByIdAsync(id);
             if (borrows == null) return NotFound(); 
-            _borrowService.TDelete(borrows);
+            await _borrowService.TDeleteAsync(borrows);
             return Ok();
         }
 

@@ -9,11 +9,11 @@ namespace Library.BusinessLayer.Abstract
     public interface IGenericService<T> where T : class
     {
        
-        void TInsert(T t);
-        void TUpdate(T t);
-        void TDelete(T t);
-        List<T> TGetList();
-        T TGetById(int id);
+        Task TInsertAsync(T t);
+        Task TUpdateAsync(T t);
+        Task TDeleteAsync(T t);
+        Task<List<T>> TGetListAsync();
+        Task<T> TGetByIdAsync(int id);
 
     }
 }

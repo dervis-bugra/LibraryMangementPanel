@@ -18,29 +18,29 @@ namespace Library.BusinessLayer.Concrete
             _categoryDal = categoryDal;
         }
 
-        public void TDelete(Category t)
+        public async Task TDeleteAsync(Category t)
         {
-            _categoryDal.Delete(t);
+          await  _categoryDal.DeleteAsync(t);
         }
 
-        public Category TGetById(int id)
+        public async Task<Category> TGetByIdAsync(int id)
         {
-            return _categoryDal.GetById(id);
+            return await _categoryDal.GetByIdAsync(id);
         }
 
-        public List<Category> TGetList()
+        public async Task<List<Category>> TGetListAsync()
         {
-            return _categoryDal.GetList();
+            return await _categoryDal.GetListAsync();
         }
 
-        public void TInsert(Category t)
+        public async Task TInsertAsync(Category t)
         {
-            _categoryDal.Insert(t);
+            await _categoryDal.InsertAsync(t);
         }
 
-        public void TUpdate(Category t)
+        public async Task TUpdateAsync(Category t)
         {
-           _categoryDal.Update(t);
+          await _categoryDal.UpdateAsync(t);
         }
     }
 }

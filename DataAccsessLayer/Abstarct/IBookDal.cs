@@ -12,6 +12,6 @@ namespace Library.DataAccsessLayer.Abstarct
 {
     public interface IBookDal: IGenericDal<Book>
     {
-       List<Book> GetBooksWithCategory();
+      Task <List<Book>> GetBooksWithCategoryAsync();
     }
 }
