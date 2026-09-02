@@ -11,7 +11,7 @@ namespace Library.WebApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
+    [Authorize(Roles = "Admin")]
     public class AnnouncementController : ControllerBase
     {
         private readonly IAnnouncementService _announcmentService;

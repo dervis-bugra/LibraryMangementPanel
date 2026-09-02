@@ -9,7 +9,7 @@ namespace Library.WebApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
+    [Authorize(Roles = "Admin")]
     public class BookController : ControllerBase
     {
         private readonly IBookService _bookService;
