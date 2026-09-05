@@ -34,6 +34,10 @@ namespace Library.WebApi.Controllers
         public async Task<ActionResult> GetMemberAsync(int id)
         {
             var member = await _memberService.TGetByIdAsync(id);
+            if (member == null)
+            {
+                return NotFound();
+            }
             var memberDto = _mapper.Map<MemberDto>(member);
             return Ok(memberDto);
         }
@@ -41,15 +45,22 @@ namespace Library.WebApi.Controllers
         public async Task<ActionResult> AddMemberAsync(MemberAddDto memberDto)
         {
             var member = _mapper.Map<Member>(memberDto);
+            
             await _memberService.TInsertAsync(member);
-            return Ok();
+            return CreatedAtAction("GetMember", new {id=member.MemberID},_mapper.Map<MemberDto>(member));
         }
         [HttpPut]
         public async Task<ActionResult> UpdateMemberAsync(MemberUpdateDto memberDto)
         {
-            var member = _mapper.Map<Member>(memberDto);
-            await _memberService.TUpdateAsync(member);
-            return Ok();
+           
+            var existingMember = await _memberService.TGetByIdAsync(memberDto.MemberID);
+            if (existingMember == null)
+            {
+                return NotFound();
+            }
+            _mapper.Map(memberDto, existingMember);
+            await _memberService.TUpdateAsync(existingMember);
+            return NoContent();
         }
         [HttpDelete("{id}")]
         public async Task<ActionResult> DeleteMemberAsync(int id) { 
@@ -60,7 +71,7 @@ namespace Library.WebApi.Controllers
             else
             {
                 await _memberService.TDeleteAsync(member);
-                return Ok();
+                return NoContent();
             }
         }
     }

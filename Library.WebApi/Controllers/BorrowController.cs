@@ -34,6 +34,7 @@ namespace Library.WebApi.Controllers
         public async Task <IActionResult> GetBorrowAsync(int id) 
         {
             var borrows = await _borrowService.TGetByIdAsync(id);
+            if (borrows == null) return NotFound();
             var borrowsDto = _mapper.Map<BorrowDto>(borrows);
             return Ok(borrowsDto);
         }
@@ -51,7 +52,7 @@ namespace Library.WebApi.Controllers
             }
 
            
-            return Ok();
+            return CreatedAtAction("GetBorrow", new { id = borrowsDto.BorrowId }, _mapper.Map<BorrowDto>(borrowsDto));
         }
         [HttpPut("Return/{id}")]
 
@@ -63,7 +64,7 @@ namespace Library.WebApi.Controllers
                 await _borrowService.TReturnBookAsync(id);
             }
             catch (Exception ex) { return BadRequest(ex.Message); }
-            return Ok();
+            return NoContent();
         }
         [HttpDelete("{id}")]
         public async Task<ActionResult> DeleteBorrowAsync(int id) 
@@ -71,7 +72,7 @@ namespace Library.WebApi.Controllers
             var borrows = await _borrowService.TGetByIdAsync(id);
             if (borrows == null) return NotFound(); 
             await _borrowService.TDeleteAsync(borrows);
-            return Ok();
+            return NoContent();
         }
 
     }

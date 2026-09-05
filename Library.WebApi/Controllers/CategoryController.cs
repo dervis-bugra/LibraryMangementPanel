@@ -35,6 +35,10 @@ namespace Library.WebApi.Controllers
         public async Task<ActionResult> GetCategoryAsync(int id)
         {
             var category = await _categoryService.TGetByIdAsync(id);
+           if (category == null)
+            {
+                return NotFound();
+            }
             var categoryDto = _mapper.Map< CategoryDto > (category);
             return Ok(categoryDto);
         }
@@ -42,15 +46,23 @@ namespace Library.WebApi.Controllers
         public async Task<ActionResult> AddCategoryAsync(CategoryAddDto categoryDto)
         {
             var category= _mapper.Map<Category>(categoryDto);
+        
             await _categoryService.TInsertAsync(category);
-            return Ok();
+            return CreatedAtAction("GetCategory", new { id = category.CategoryID }, _mapper.Map<CategoryDto>(category));
+
         }
         [HttpPut]
         public async Task<ActionResult> UpdateCategoryAsync(CategoryUpdateDto categoryDto)
         {
-            var category = _mapper.Map< Category >(categoryDto); 
-            await _categoryService.TUpdateAsync(category);
-            return Ok();
+            
+            var existingCategory = await _categoryService.TGetByIdAsync(categoryDto.CategoryID);
+            if (existingCategory == null)
+            {
+                return NotFound();
+            }
+            _mapper.Map(categoryDto, existingCategory);
+            await _categoryService.TUpdateAsync(existingCategory);
+            return NoContent();
         }
         [HttpDelete("{id}")]
         public async Task<ActionResult> DeleteCategoryAsync(int id)
@@ -61,7 +73,7 @@ namespace Library.WebApi.Controllers
                 return NotFound();
             }
             await _categoryService.TDeleteAsync(category);
-            return Ok();
+            return NoContent();
         }
     }
 }

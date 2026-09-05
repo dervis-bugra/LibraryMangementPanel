@@ -33,6 +33,10 @@ namespace Library.WebApi.Controllers
         public async Task <ActionResult> GetAnnouncmentAsync(int id)
         {
             var announcment = await _announcmentService.TGetByIdAsync(id);
+            if (announcment == null)
+            {
+                return NotFound();
+            }
             var announcementDto = _mapper.Map<AnnouncementDto>(announcment);
             return Ok(announcementDto);
         }
@@ -41,14 +45,20 @@ namespace Library.WebApi.Controllers
         {
             var announcement = _mapper.Map<Announcement>(announcmentdto);
             await _announcmentService.TInsertAsync(announcement);
-            return Ok();
+            return CreatedAtAction("GetAnnouncment", new { id = announcement.AnnouncementID }, _mapper.Map<AnnouncementDto>(announcement));
         }
         [HttpPut]
         public async Task<ActionResult> UpdateAnnouncmentAsync(AnnouncementUpdateDto announcmentUpdateDto)
         {
-            var announcment = _mapper.Map<Announcement>(announcmentUpdateDto);
-            await _announcmentService.TUpdateAsync(announcment);
-            return Ok();
+           
+            var existingAnnouncment = await _announcmentService.TGetByIdAsync(announcmentUpdateDto.AnnouncementID);
+            if (existingAnnouncment == null)
+            {
+                return NotFound();
+            }
+            _mapper.Map(announcmentUpdateDto, existingAnnouncment);
+            await _announcmentService.TUpdateAsync(existingAnnouncment);
+            return NoContent();
         }
         [HttpDelete("{id}")]
         public async Task<ActionResult> DeleteAnnouncmentAsync(int id)
@@ -59,7 +69,7 @@ namespace Library.WebApi.Controllers
                 return NotFound();
             }
             await _announcmentService.TDeleteAsync(announcment);
-            return Ok();
+            return NoContent();
         }
     
 

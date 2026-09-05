@@ -32,6 +32,10 @@ namespace Library.WebApi.Controllers
         public async Task<ActionResult> GetNewsletterSubscriberAsync(int id)
         {
             var subscriber = await _newsletterSubscriberService.TGetByIdAsync(id);
+            if (subscriber == null)
+            {
+                return NotFound();
+            }
             var subscriberDto = _mapper.Map<NewsletterSubscriberDto>(subscriber);
             return Ok(subscriberDto);
         }
@@ -40,14 +44,20 @@ namespace Library.WebApi.Controllers
         {
             var subscriber = _mapper.Map<NewsletterSubscriber>(subscriberDto);
             await _newsletterSubscriberService.TInsertAsync(subscriber);
-            return Ok();
+            return CreatedAtAction("GetNewsletterSubscriber", new {id = subscriber.NewsletterSubscriberID}, _mapper.Map<NewsletterSubscriberDto>(subscriber));
         }
         [HttpPut]
         public async Task<ActionResult> UpdateNewsletterSubscriberAsync(NewsletterSubscriberUpdateDto subscriberDto)
         {
-            var subscriber = _mapper.Map<NewsletterSubscriber>(subscriberDto);
-            await _newsletterSubscriberService.TUpdateAsync(subscriber);
-            return Ok();
+           
+            var existingSubscriber = await _newsletterSubscriberService.TGetByIdAsync(subscriberDto.NewsletterSubscriberID);
+            if (existingSubscriber == null)
+            {
+                return NotFound();
+            }
+            _mapper.Map(subscriberDto, existingSubscriber);
+            await _newsletterSubscriberService.TUpdateAsync(existingSubscriber);
+            return NoContent();
         }
         [HttpDelete("{id}")]
         public async Task<ActionResult> DeleteNewsletterSubscriberAsync(int id)
@@ -58,7 +68,7 @@ namespace Library.WebApi.Controllers
                 return NotFound();
             }
             await _newsletterSubscriberService.TDeleteAsync(subscriber);
-            return Ok();
+            return NoContent();
         }
     }
 }

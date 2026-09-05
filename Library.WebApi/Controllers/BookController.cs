@@ -33,6 +33,10 @@ namespace Library.WebApi.Controllers
         public async Task<ActionResult> GetBookAsync(int id)
         {
             var book = await _bookService.TGetByIdAsync(id);
+            if (book== null)
+            {
+                return NotFound();
+            }   
             var bookDto = _mapper.Map<BookDto>(book);
             return Ok(bookDto);
         }
@@ -42,15 +46,22 @@ namespace Library.WebApi.Controllers
         {
             var book = _mapper.Map<Book>(bookAddDto);
             await _bookService.TInsertAsync(book);
-            return Ok();
+            return CreatedAtAction("GetBook", new { id = book.BookId }, _mapper.Map<BookDto>(book));
         }
 
         [HttpPut]
         public async Task<ActionResult> UpdateBookAsync(BookUpdateDto bookUpdateDto)
         {
-            var book = _mapper.Map<Book>(bookUpdateDto);
-            await _bookService.TUpdateAsync(book);
-            return Ok();
+         
+            var existingBook = await _bookService.TGetByIdAsync(bookUpdateDto.BookId);
+          
+            if (existingBook  == null)
+            {
+                return NotFound();
+            }
+            _mapper.Map(bookUpdateDto, existingBook);
+            await _bookService.TUpdateAsync(existingBook);
+            return NoContent();
         }
 
         [HttpDelete("{id}")]
@@ -62,7 +73,7 @@ namespace Library.WebApi.Controllers
                 return NotFound();
             }
             await _bookService.TDeleteAsync(book);
-            return Ok();
+            return NoContent();
         }
     }
 }
