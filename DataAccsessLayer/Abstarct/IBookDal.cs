@@ -13,5 +13,6 @@ namespace Library.DataAccsessLayer.Abstarct
     public interface IBookDal: IGenericDal<Book>
     {
       Task <List<Book>> GetBooksWithCategoryAsync();
+        Task<(List<Book> Items, int TotalCount)> GetPagedBookAsync(int page, int pageSize);
     }
 }

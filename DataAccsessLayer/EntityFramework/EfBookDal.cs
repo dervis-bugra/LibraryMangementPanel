@@ -21,5 +21,13 @@ namespace Library.DataAccsessLayer.EntityFramework
         {
             return await _context.Books.Include(b => b.Category).ToListAsync();
         }
+        public async Task<(List<Book> Items, int TotalCount)> GetPagedBookAsync(int page, int pageSize)
+        {
+         var book = _context.Books.Include(b => b.Category);
+         var count = await book.CountAsync();
+        var items = await book.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
+                return (items,  count);
+
+        }
     }
 }

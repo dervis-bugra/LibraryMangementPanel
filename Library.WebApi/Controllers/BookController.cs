@@ -1,9 +1,12 @@
 ﻿using AutoMapper;
 using Library.BusinessLayer.Abstract;
 using Library.DtoLayer.Books;
+using Library.DtoLayer.Common;
 using Library.EntityLayer.Entities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using NPOI.SS.UserModel;
 
 namespace Library.WebApi.Controllers
 {
@@ -22,11 +25,19 @@ namespace Library.WebApi.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult> GetAllBooksAsync()
+        public async Task<ActionResult> GetAllBooksAsync(int page=1 , int pageSize=10)
         {
-            var books = await _bookService.TGetBooksWithCategoryAsync();
-            var bookDtos = _mapper.Map<List<BookDto>>(books);
-            return Ok(bookDtos);
+            var books = await _bookService.TGetPagedBookAsync(page,pageSize);
+            var bookDtos = books.Items.Select(book => _mapper.Map<BookDto>(book)).ToList();
+            var result = new PagedResult<BookDto> 
+            {
+                
+                Items = bookDtos,
+                TotalCount = books.TotalCount,
+                Page = page,
+                PageSize = pageSize,
+            };
+            return Ok(result);
         }
 
         [HttpGet("{id}")]

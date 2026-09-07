@@ -10,5 +10,7 @@ namespace Library.BusinessLayer.Abstract
     public interface IBookService : IGenericService<Book>
     {
         Task<List<Book>> TGetBooksWithCategoryAsync();
+
+        Task<(List<Book> Items, int TotalCount)> TGetPagedBookAsync(int page, int pageSize);
     }
 }
