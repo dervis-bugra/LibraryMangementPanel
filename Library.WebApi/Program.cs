@@ -5,6 +5,7 @@ using Library.DataAccsessLayer.Context;
 using Library.DataAccsessLayer.EntityFramework;
 using Library.EntityLayer.Identity;
 using Library.WebApi.Mapping;
+using Library.WebApi.Middlewares;
 using Library.WebApi.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
@@ -69,8 +70,11 @@ builder.Services.AddScoped<INewsletterSubscriberService,NewsletterSubscriberMana
 builder.Services.AddScoped<IBorrowDal,EfBorrowDal>();
 builder.Services.AddScoped<IBorrowService,BorrowManager>();
 
-var app = builder.Build();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
 
+var app = builder.Build();
+app.UseExceptionHandler();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
