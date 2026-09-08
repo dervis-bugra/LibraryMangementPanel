@@ -1,6 +1,8 @@
  using Library.WebUI.Models.Books;
 using Library.WebUI.Models.Categories;
+using Library.WebUI.Models.Common;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -36,19 +38,24 @@ namespace Library.WebUI.Controllers
             }
         }
 
-        public async Task<ActionResult> Index()
+        public async Task<ActionResult> Index(int page=1)
         {
+            
             var client = _httpClientFactory.CreateClient("LibraryApi");
-            var responseMessage = await client.GetAsync("Book");
+            var responseMessage = await client.GetAsync($"Book?page={page}&pageSize=10");
 
 
             if (responseMessage.IsSuccessStatusCode)
             {
                 var jsonData = await responseMessage.Content.ReadAsStringAsync();
-                var values = JsonConvert.DeserializeObject<List<BookViewModel>>(jsonData);
+                var values = JsonConvert.DeserializeObject<PagedResultViewModel<BookViewModel>>(jsonData);
                 return View(values);
             }
-            return View(new List<BookViewModel>());
+            var bosSonuc = new PagedResultViewModel<BookViewModel>
+            {
+                Items = new List<BookViewModel>()
+            };
+            return View(bosSonuc);
         }
 
         [HttpGet]
