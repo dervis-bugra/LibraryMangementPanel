@@ -38,23 +38,30 @@ namespace Library.WebUI.Controllers
             }
         }
 
-        public async Task<ActionResult> Index(int page=1)
+        public async Task<ActionResult> Index(int page=1,string search=null,int? categoryId= null)
         {
             
             var client = _httpClientFactory.CreateClient("LibraryApi");
-            var responseMessage = await client.GetAsync($"Book?page={page}&pageSize=10");
-
+            var responseMessage = await client.GetAsync($"Book?page={page}&pageSize=10&search={search}&categoryId={categoryId}");
+            ViewData["CurrentFilter"] = search;
+            ViewData["CurrentCategory"] = categoryId;
 
             if (responseMessage.IsSuccessStatusCode)
             {
                 var jsonData = await responseMessage.Content.ReadAsStringAsync();
                 var values = JsonConvert.DeserializeObject<PagedResultViewModel<BookViewModel>>(jsonData);
+                await LoadCategoriesAsync();
+        
                 return View(values);
             }
+            await LoadCategoriesAsync();
+      
             var bosSonuc = new PagedResultViewModel<BookViewModel>
             {
                 Items = new List<BookViewModel>()
+
             };
+          
             return View(bosSonuc);
         }
 

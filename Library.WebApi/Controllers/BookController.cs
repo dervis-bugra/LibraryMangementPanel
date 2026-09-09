@@ -25,7 +25,7 @@ namespace Library.WebApi.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult> GetAllBooksAsync(int page=1 , int pageSize=10 ,string search=null,int? categoryId=null)
+        public async Task<ActionResult> GetAllBooksAsync(int page=1 , int pageSize=10 ,string search=null ,int? categoryId=null)
         {
             var books = await _bookService.TGetPagedBookAsync(page,pageSize,search,categoryId);
             var bookDtos = books.Items.Select(book => _mapper.Map<BookDto>(book)).ToList();
