@@ -46,9 +46,9 @@ namespace Library.BusinessLayer.Concrete
             
         return await _bookDal.GetBooksWithCategoryAsync();
         }
-        public async Task<(List<Book> Items, int TotalCount)> TGetPagedBookAsync(int page, int pageSize)
+        public async Task<(List<Book> Items, int TotalCount)> TGetPagedBookAsync(int page, int pageSize , string search , int? categoryId)
         {
-            return await _bookDal.GetPagedBookAsync(page, pageSize);
+            return await _bookDal.GetPagedBookAsync(page, pageSize,search,categoryId);
         }
     }
 }
