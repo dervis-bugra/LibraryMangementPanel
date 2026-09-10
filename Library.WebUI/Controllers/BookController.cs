@@ -42,7 +42,7 @@ namespace Library.WebUI.Controllers
         {
             
             var client = _httpClientFactory.CreateClient("LibraryApi");
-            var responseMessage = await client.GetAsync($"Book?page={page}&pageSize=10&search={search}&categoryId={categoryId}");
+            var responseMessage = await client.GetAsync($"Book?page={page}&pageSize=2&search={search}&categoryId={categoryId}");
             ViewData["CurrentFilter"] = search;
             ViewData["CurrentCategory"] = categoryId;
 

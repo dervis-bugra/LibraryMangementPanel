@@ -64,7 +64,7 @@
                             @for (int i = 1; i <= Model.TotalPages; i++)
                             {
 
-                                <a asp-action="Index" asp-route-page="@i" class="btn btn-sm @(i == Model.Page ? "btn-primary" : "btn-secondary")">@i</a>
+                        <a asp-action="Index" asp-route-page="@i" asp-route-search="@ViewData["CurrentFilter"]" asp-route-categoryId="@ViewData["CurrentCategory"]" class="btn btn-sm @(i == Model.Page ? "btn-primary" : "btn-secondary")">@i</a>
                             }
 
 
