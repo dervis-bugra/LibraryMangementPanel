@@ -7,6 +7,7 @@ using Library.EntityLayer.Identity;
 using Library.WebApi.Mapping;
 using Library.WebApi.Middlewares;
 using Library.WebApi.Services;
+using Microsoft.AspNetCore.OpenApi;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -47,45 +48,48 @@ builder.Services.AddAutoMapper(cfg => cfg.AddProfile<MappingProfile>());
 builder.Services.AddControllers();
 builder.Services.AddScoped<TokenService>();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
 
-builder.Services.AddDbContext<LibraryContext>(options =>
-    options.UseSqlServer(connectionString));
-
-builder.Services.AddScoped<IBookDal, EfBookDal>();
-builder.Services.AddScoped<IBookService, BookManager>();
-
-builder.Services.AddScoped<IAnnouncementDal,EfAnnouncementDal >();
-builder.Services.AddScoped<IAnnouncementService, AnnouncementManager>();
-
-builder.Services.AddScoped<ICategoryDal,EfCategoryDal>();
-builder.Services.AddScoped<ICategoryService, CategoryManager>();
-
-builder.Services.AddScoped<IMemberDal,EfMemberDal>();
-builder.Services.AddScoped<IMemberService, MemberManager>();
-
-builder.Services.AddScoped<INewsletterSubscriberDal,EfNewletterSubscriberDal>();
-builder.Services.AddScoped<INewsletterSubscriberService,NewsletterSubscriberManager >();
-
-builder.Services.AddScoped<IBorrowDal,EfBorrowDal>();
-builder.Services.AddScoped<IBorrowService,BorrowManager>();
-
-builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
-builder.Services.AddProblemDetails();
-
-var app = builder.Build();
-app.UseExceptionHandler();
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-    app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "Library API v1"));
-}
+builder.Services.AddOpenApi(options => options.AddDocumentTransformer<BearerSecuritySchemeTransformer>());
 
 
-app.UseAuthentication();
-app.UseAuthorization();
+    builder.Services.AddDbContext<LibraryContext>(options =>
+        options.UseSqlServer(connectionString));
 
-app.MapControllers();
+    builder.Services.AddScoped<IBookDal, EfBookDal>();
+    builder.Services.AddScoped<IBookService, BookManager>();
 
-app.Run();
+    builder.Services.AddScoped<IAnnouncementDal, EfAnnouncementDal>();
+    builder.Services.AddScoped<IAnnouncementService, AnnouncementManager>();
+
+    builder.Services.AddScoped<ICategoryDal, EfCategoryDal>();
+    builder.Services.AddScoped<ICategoryService, CategoryManager>();
+
+    builder.Services.AddScoped<IMemberDal, EfMemberDal>();
+    builder.Services.AddScoped<IMemberService, MemberManager>();
+
+    builder.Services.AddScoped<INewsletterSubscriberDal, EfNewletterSubscriberDal>();
+    builder.Services.AddScoped<INewsletterSubscriberService, NewsletterSubscriberManager>();
+
+    builder.Services.AddScoped<IBorrowDal, EfBorrowDal>();
+    builder.Services.AddScoped<IBorrowService, BorrowManager>();
+
+    builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+    builder.Services.AddProblemDetails();
+
+    var app = builder.Build();
+    app.UseExceptionHandler();
+    // Configure the HTTP request pipeline.
+    if (app.Environment.IsDevelopment())
+    {
+        app.MapOpenApi();
+        app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "Library API v1"));
+    }
+
+
+    app.UseAuthentication();
+    app.UseAuthorization();
+
+    app.MapControllers();
+
+    app.Run();
+
