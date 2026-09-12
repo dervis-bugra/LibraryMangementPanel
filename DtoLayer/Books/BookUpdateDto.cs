@@ -3,16 +3,16 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.ComponentModel.DataAnnotations;
+
 
 namespace Library.DtoLayer.Books
 {
     public class BookUpdateDto
     {
         public int BookId { get; set; }
-        [Required]
+ 
         public string Title { get; set; }
-        [Required]
+ 
         public string Author { get; set; }
         public string ISBN { get; set; }
         public int PageCount { get; set; }

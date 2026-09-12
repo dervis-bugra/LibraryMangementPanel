@@ -1,0 +1,17 @@
+﻿using FluentValidation;
+using FluentValidation.AspNetCore;
+using Library.DtoLayer.Members;
+namespace Library.WebApi.Validators
+{
+    public class MemberAddDtoValidator : AbstractValidator<MemberAddDto>
+    {
+        public MemberAddDtoValidator() 
+        {
+            RuleFor(x=>x.FullName).NotEmpty().MinimumLength(3).WithMessage("FullName is required and must be at least 3 characters long.");
+            RuleFor(x=>x.Email).NotEmpty().EmailAddress().WithMessage("A valid Email is required.");
+            RuleFor(x => x.Phone).NotEmpty().Must(phone => phone.Count(char.IsDigit) >= 10 && phone.Count(char.IsDigit) <= 15).WithMessage("Telefon numarası 10-15 rakam içermeli.");
+            RuleFor(x=>x.MembershipDate).NotEmpty().LessThanOrEqualTo(DateTime.Now).WithMessage("MembershipDate cannot be in the future.");
+            
+        }
+    }
+}

@@ -9,11 +9,11 @@ namespace Library.DtoLayer.Categorys
 {
     public class CategoryUpdateDto
     {
-        [Required]
+
         public int CategoryID { get; set; }
-        [Required]
+      
         public string Name { get; set; }
-        [Required]
+
         public string? Description { get; set; }
         public string? IconClass { get; set; }
     }
