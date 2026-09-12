@@ -1,4 +1,4 @@
-using FluentValidation;
+﻿using FluentValidation;
 using FluentValidation.AspNetCore;
 using Library.BusinessLayer.Abstract;
 using Library.BusinessLayer.Concrete;
@@ -14,6 +14,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Serilog;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -79,6 +80,11 @@ builder.Services.AddProblemDetails();
 
 builder.Services.AddValidatorsFromAssemblyContaining<BookAddDtoValidator>();
 builder.Services.AddFluentValidationAutoValidation();
+
+builder.Host.UseSerilog((context, configuration) =>
+configuration
+.WriteTo.Console().WriteTo.File("logs/log-.txt", rollingInterval: RollingInterval.Day)
+);
 
 var app = builder.Build();
 app.UseExceptionHandler();
