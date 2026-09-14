@@ -50,5 +50,9 @@ namespace Library.BusinessLayer.Concrete
         {
             return await _bookDal.GetPagedBookAsync(page, pageSize,search,categoryId);
         }
+        public async Task<int> TGetCountAsync()
+        {
+            return await _bookDal.GetCountAsync();
+        }
     }
 }

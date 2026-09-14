@@ -9,6 +9,7 @@ namespace Library.BusinessLayer.Abstract
 {
     public interface INewsletterSubscriberService: IGenericService<NewsletterSubscriber>
     {
+    
     }
 }
- 
+  

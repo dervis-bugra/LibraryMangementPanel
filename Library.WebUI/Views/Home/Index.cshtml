@@ -1,3 +1,5 @@
+@using Library.WebUI.Models.Statistics
+@model DashboardStatsViewModel
 @{
     ViewData["Title"] = "Dashboard";
 }
@@ -8,6 +10,7 @@
             <div class="card gradient-1">
                 <div class="card-body">
                     <h3 class="card-title text-white">Kitaplar</h3>
+                    <h2 class="text-white mb-0">@Model.BookCount</h2>
                     <p class="text-white mb-0">Kitap listesi, ekleme, güncelleme</p>
                     <span class="float-right display-5 opacity-5"><i class="icon-book-open"></i></span>
                 </div>
@@ -19,6 +22,7 @@
             <div class="card gradient-2">
                 <div class="card-body">
                     <h3 class="card-title text-white">Kategoriler</h3>
+                    <h2 class="text-white mb-0">@Model.CategoryCount</h2>
                     <p class="text-white mb-0">Kategori listesi, ekleme, güncelleme</p>
                     <span class="float-right display-5 opacity-5"><i class="icon-list"></i></span>
                 </div>
@@ -30,8 +34,33 @@
             <div class="card gradient-3">
                 <div class="card-body">
                     <h3 class="card-title text-white">Üyeler</h3>
+                    <h2 class="text-white mb-0">@Model.MemberCount</h2>
                     <p class="text-white mb-0">Üye listesi, ekleme, güncelleme</p>
                     <span class="float-right display-5 opacity-5"><i class="icon-people"></i></span>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-lg-4 col-md-6 mb-4">
+        <a asp-controller="Borrow" asp-action="Index" class="text-decoration-none">
+            <div class="card gradient-2">
+                <div class="card-body">
+                    <h3 class="card-title text-white">Aktif Ödünç</h3>
+                    <h2 class="text-white mb-0">@Model.ActiveBorrowCount</h2>
+                    <p class="text-white mb-0">Şu an dışarıda olan kitaplar</p>
+                    <span class="float-right display-5 opacity-5"><i class="icon-book-open"></i></span>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-lg-4 col-md-6 mb-4">
+        <a asp-controller="Borrow" asp-action="Index" class="text-decoration-none">
+            <div class="card gradient-4">
+                <div class="card-body">
+                    <h3 class="card-title text-white">Gecikmiş İade</h3>
+                    <h2 class="text-white mb-0">@Model.OverdueBorrowCount</h2>
+                    <p class="text-white mb-0">Süresi dolmuş, iade edilmemiş</p>
+                    <span class="float-right display-5 opacity-5"><i class="icon-clock"></i></span>
                 </div>
             </div>
         </a>
@@ -41,6 +70,7 @@
             <div class="card gradient-4">
                 <div class="card-body">
                     <h3 class="card-title text-white">Duyurular</h3>
+                    <h2 class="text-white mb-0">@Model.AnnouncementCount</h2>
                     <p class="text-white mb-0">Duyuru listesi, ekleme, güncelleme</p>
                     <span class="float-right display-5 opacity-5"><i class="icon-bell"></i></span>
                 </div>
@@ -52,6 +82,7 @@
             <div class="card gradient-1">
                 <div class="card-body">
                     <h3 class="card-title text-white">Bülten Aboneleri</h3>
+                    <h2 class="text-white mb-0">@Model.NewsletterSubscriberCount</h2>
                     <p class="text-white mb-0">Abone listesi, ekleme, güncelleme</p>
                     <span class="float-right display-5 opacity-5"><i class="icon-envelope"></i></span>
                 </div>

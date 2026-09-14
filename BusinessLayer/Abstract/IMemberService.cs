@@ -9,5 +9,6 @@ namespace Library.BusinessLayer.Abstract
 {
     public interface IMemberService : IGenericService<Member>
     {
+ 
     }
 }

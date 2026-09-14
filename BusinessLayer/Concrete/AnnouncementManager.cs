@@ -41,5 +41,9 @@ namespace Library.BusinessLayer.Concrete
         {
            await _announcementDal.UpdateAsync(t);
         }
+        public async Task<int> TGetCountAsync()
+        {
+            return await _announcementDal.GetCountAsync();
+        }
     }
 }

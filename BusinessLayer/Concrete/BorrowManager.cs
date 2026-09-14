@@ -13,7 +13,7 @@ namespace Library.BusinessLayer.Concrete
     {
         private readonly IBorrowDal _borrowDal;
 
-       public BorrowManager (IBorrowDal borrowDal) {_borrowDal = borrowDal;}
+        public BorrowManager(IBorrowDal borrowDal) { _borrowDal = borrowDal; }
         public async Task TDeleteAsync(Borrow t)
         {
             await _borrowDal.DeleteAsync(t);
@@ -24,19 +24,19 @@ namespace Library.BusinessLayer.Concrete
             return await _borrowDal.GetByIdAsync(id);
         }
 
-        public async  Task<List<Borrow>> TGetListAsync()
+        public async Task<List<Borrow>> TGetListAsync()
         {
             return await _borrowDal.GetListAsync();
         }
 
         public async Task TInsertAsync(Borrow t)
         {
-         await _borrowDal.InsertAsync(t);
+            await _borrowDal.InsertAsync(t);
         }
 
         public async Task TUpdateAsync(Borrow t)
         {
-           await _borrowDal.UpdateAsync(t);
+            await _borrowDal.UpdateAsync(t);
         }
         public async Task<List<Borrow>> TGetBorrowsWithDetailsAsync()
         {
@@ -44,9 +44,9 @@ namespace Library.BusinessLayer.Concrete
         }
         public async Task TBorrowBookAsync(Borrow borrow)
         {
-            var value =await _borrowDal.GetActiveBorrowByBookAsync(borrow.BookId);
+            var value = await _borrowDal.GetActiveBorrowByBookAsync(borrow.BookId);
 
-            if (value != null)  throw new Exception("bu kitap şu an ödünç alınmış durumda"); 
+            if (value != null) throw new Exception("bu kitap şu an ödünç alınmış durumda");
             borrow.BorrowDate = DateTime.Now;
             borrow.DueDate = DateTime.Now.AddDays(15);
             borrow.ReturnDate = null;
@@ -59,12 +59,24 @@ namespace Library.BusinessLayer.Concrete
             if (idvalue == null) throw new Exception("kayit bulunamadi");
 
             var datevalue = idvalue.ReturnDate;
-            
-            if (datevalue != null ) throw new Exception("bu kitap zaten iade edilmiş");
+
+            if (datevalue != null) throw new Exception("bu kitap zaten iade edilmiş");
 
             idvalue.ReturnDate = DateTime.Now;
 
             await _borrowDal.UpdateAsync(idvalue);
+        }
+        public async Task<int> TGetCountAsync()
+        {
+            return await _borrowDal.GetCountAsync();
+        }
+        public async Task<int> TGetActiveBorrowCountAsync()
+        {
+            return await _borrowDal.GetActiveBorrowCountAsync();
+        }
+        public async Task<int> TGetOverdueBorrowCountAsync()
+        {
+            return await _borrowDal.GetOverdueBorrowCountAsync();
         }
     }
 }

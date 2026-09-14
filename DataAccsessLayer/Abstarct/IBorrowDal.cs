@@ -11,5 +11,8 @@ namespace Library.DataAccsessLayer.Abstarct
     {
         Task<List<Borrow>> GetBorrowsWithDetailsAsync();
         Task<Borrow?> GetActiveBorrowByBookAsync(int bookId);
+        Task<int> GetActiveBorrowCountAsync();
+        Task<int> GetOverdueBorrowCountAsync();
+
     }
 }

@@ -24,5 +24,15 @@ namespace Library.DataAccsessLayer.EntityFramework
             return await _context.Borrows
                 .FirstOrDefaultAsync(x => x.BookId == bookId && x.ReturnDate == null);
         }
+        public async Task<int> GetActiveBorrowCountAsync()
+        {
+            return await _context.Borrows.CountAsync(b => b.ReturnDate == null);
+
+        }
+        public async Task<int> GetOverdueBorrowCountAsync()
+        {
+            var today = DateTime.Now;
+            return await _context.Borrows.CountAsync(b => b.ReturnDate == null && b.DueDate < today);
+        }
     }
 }

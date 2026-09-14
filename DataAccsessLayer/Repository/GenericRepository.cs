@@ -42,5 +42,9 @@ namespace Library.DataAccsessLayer.Repository
         {
            return await _context.Set<T>().ToListAsync();
         }
+        public async Task<int> GetCountAsync()
+        {
+           return await _context.Set<T>().CountAsync();
+        }
     }
 }
