@@ -1,4 +1,5 @@
 ﻿using Library.WebUI.Models.Books;
+using Library.WebUI.Models.Common;
 using Library.WebUI.Models.Borrows;
 using Library.WebUI.Models.Members;
 using Microsoft.AspNetCore.Authorization;
@@ -27,11 +28,12 @@ namespace Library.WebUI.Controllers
                 ViewBag.Members = JsonConvert.DeserializeObject<List<MemberViewModel>>(memberJson);
             }
             else ViewBag.Members = new List<MemberViewModel>();
-            var bookResponse = await client.GetAsync("Book");
+            var bookResponse = await client.GetAsync("Book?pageSize=1000");
             if (bookResponse.IsSuccessStatusCode)
             {
                 var bookJson = await bookResponse.Content.ReadAsStringAsync();
-                ViewBag.Books = JsonConvert.DeserializeObject<List<BookViewModel>>(bookJson);
+                var pagedBooks = JsonConvert.DeserializeObject<PagedResultViewModel<BookViewModel>>(bookJson);
+                ViewBag.Books = pagedBooks?.Items ?? new List<BookViewModel>();
             }
             else ViewBag.Books = new List<BookViewModel>();
         }
