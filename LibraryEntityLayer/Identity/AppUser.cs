@@ -7,5 +7,8 @@ namespace Library.EntityLayer.Identity
         public string? Name { get; set; }
         public string? Surname { get; set; }
         public string? ImageUrl { get; set; }
+        public string? RefreshToken { get; set; }
+        public DateTime? RefreshTokenEndDate { get; set; }
+
     }
 }
