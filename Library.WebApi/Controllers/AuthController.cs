@@ -12,7 +12,7 @@ namespace Library.WebApi.Controllers
     [ApiController]
 
 
-    public class AuthController : Controller
+    public class AuthController : ControllerBase
     {
 
         private readonly UserManager<AppUser> _userManager;

@@ -69,7 +69,7 @@ builder.Services.AddScoped<ICategoryService, CategoryManager>();
 builder.Services.AddScoped<IMemberDal, EfMemberDal>();
 builder.Services.AddScoped<IMemberService, MemberManager>();
 
-builder.Services.AddScoped<INewsletterSubscriberDal, EfNewletterSubscriberDal>();
+builder.Services.AddScoped<INewsletterSubscriberDal, EfNewsletterSubscriberDal>();
 builder.Services.AddScoped<INewsletterSubscriberService, NewsletterSubscriberManager>();
 
 builder.Services.AddScoped<IBorrowDal, EfBorrowDal>();

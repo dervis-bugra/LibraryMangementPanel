@@ -10,9 +10,9 @@ using System.Threading.Tasks;
 
 namespace Library.DataAccsessLayer.EntityFramework
 {
-    public class EfNewletterSubscriberDal: GenericRepository<NewsletterSubscriber> , INewsletterSubscriberDal
+    public class EfNewsletterSubscriberDal: GenericRepository<NewsletterSubscriber> , INewsletterSubscriberDal
     {
-        public EfNewletterSubscriberDal(LibraryContext context) : base(context)
+        public EfNewsletterSubscriberDal(LibraryContext context) : base(context)
         {
         }
     }
