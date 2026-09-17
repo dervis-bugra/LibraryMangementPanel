@@ -1,4 +1,5 @@
 ﻿using Library.EntityLayer.Identity;
+using Library.WebUI.Handlers;
 using Library.WebUI.Models.Account;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -94,9 +95,16 @@ namespace Library.WebUI.Controllers
             }
             var apiResult =  JsonConvert.DeserializeObject<dynamic>(await apiResponse.Content.ReadAsStringAsync());
             string apiToken = apiResult.token;
+            string apiRefreshToken = apiResult.refreshToken;
 
-            var claims = new List<Claim> { new Claim("ApiToken",apiToken) };
-           await _singInManager.SignInWithClaimsAsync(user,model.RememberMe, claims);
+            var claims = new List<Claim>
+            { 
+                new Claim(ApiClaims.Token,apiToken),
+                new Claim(ApiClaims.RefreshToken, apiRefreshToken),
+            new Claim(ApiClaims.Expiration, DateTime.UtcNow.AddMinutes(1).ToString("o")),
+            };
+            
+            await _singInManager.SignInWithClaimsAsync(user,model.RememberMe, claims);
             return RedirectToAction("Index", "Home");
         }
     

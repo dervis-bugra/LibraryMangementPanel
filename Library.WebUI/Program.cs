@@ -16,6 +16,10 @@ builder.Services.AddHttpClient("LibraryApi", opt =>
 {
     opt.BaseAddress = new Uri("http://localhost:5164/api/");
 }).AddHttpMessageHandler<JwtForwardingHandler>();
+builder.Services.AddHttpClient("LibraryApiNoAuth", opt =>
+{
+    opt.BaseAddress = new Uri("http://localhost:5164/api/");
+});
 
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
