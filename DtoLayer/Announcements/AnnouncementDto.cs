@@ -9,8 +9,8 @@ namespace Library.DtoLayer.Announcements
     public class AnnouncementDto
     {
         public int AnnouncementID { get; set; }
-        public string Title { get; set; }
-        public string Content { get; set; }
+        public string Title { get; set; } = string.Empty;
+        public string Content { get; set; } = string.Empty;
         public DateTime PublishDate { get; set; }
         public string? Image { get; set; }
     }

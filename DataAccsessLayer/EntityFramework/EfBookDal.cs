@@ -21,7 +21,7 @@ namespace Library.DataAccsessLayer.EntityFramework
         {
             return await _context.Books.Include(b => b.Category).ToListAsync();
         }
-        public async Task<(List<Book> Items, int TotalCount)> GetPagedBookAsync(int page, int pageSize, string search = null, int? categoryId = null)
+        public async Task<(List<Book> Items, int TotalCount)> GetPagedBookAsync(int page, int pageSize, string? search = null, int? categoryId = null)
         {
          IQueryable<Book> book = _context.Books.Include(b => b.Category);
          if (!string.IsNullOrEmpty(search))

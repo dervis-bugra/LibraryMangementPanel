@@ -12,7 +12,7 @@ namespace Library.DataAccsessLayer.Abstarct
         Task UpdateAsync(T t);
         Task DeleteAsync(T t);
         Task<List<T>> GetListAsync();
-        Task<T> GetByIdAsync(int id);
+        Task<T?> GetByIdAsync(int id);
         Task<int> GetCountAsync();
     }
 }

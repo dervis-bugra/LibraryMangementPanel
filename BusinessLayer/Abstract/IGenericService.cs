@@ -13,7 +13,7 @@ namespace Library.BusinessLayer.Abstract
         Task TUpdateAsync(T t);
         Task TDeleteAsync(T t);
         Task<List<T>> TGetListAsync();
-        Task<T> TGetByIdAsync(int id);
+        Task<T?> TGetByIdAsync(int id);
         Task<int> TGetCountAsync();
 
     }

@@ -93,9 +93,14 @@ namespace Library.WebUI.Controllers
                 ModelState.AddModelError("", $"API girişi başarısız: {apiResponse.StatusCode} - {errorBody}");
                 return View(model);
             }
-            var apiResult =  JsonConvert.DeserializeObject<dynamic>(await apiResponse.Content.ReadAsStringAsync());
-            string apiToken = apiResult.token;
-            string apiRefreshToken = apiResult.refreshToken;
+            var apiResult =  JsonConvert.DeserializeObject<ApiTokenResponse>(await apiResponse.Content.ReadAsStringAsync());
+            if (apiResult == null || apiResult.Token == null || apiResult.RefreshToken == null)
+            {
+                ModelState.AddModelError("", "API girişi başarısız: Geçersiz yanıt");
+                return View(model);
+            }
+            string apiToken = apiResult.Token;
+            string apiRefreshToken = apiResult.RefreshToken;
 
             var claims = new List<Claim>
             { 

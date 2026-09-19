@@ -32,7 +32,7 @@ namespace Library.BusinessLayer.Concrete
             await _bookDal.DeleteAsync(t);
             
         }
-        public async Task<Book> TGetByIdAsync(int id)
+        public async Task<Book?> TGetByIdAsync(int id)
         {
             return await _bookDal.GetByIdAsync(id);
         }
@@ -46,7 +46,7 @@ namespace Library.BusinessLayer.Concrete
             
         return await _bookDal.GetBooksWithCategoryAsync();
         }
-        public async Task<(List<Book> Items, int TotalCount)> TGetPagedBookAsync(int page, int pageSize , string search , int? categoryId)
+        public async Task<(List<Book> Items, int TotalCount)> TGetPagedBookAsync(int page, int pageSize, string? search = null, int? categoryId = null)
         {
             return await _bookDal.GetPagedBookAsync(page, pageSize,search,categoryId);
         }

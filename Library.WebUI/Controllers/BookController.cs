@@ -38,7 +38,7 @@ namespace Library.WebUI.Controllers
             }
         }
 
-        public async Task<ActionResult> Index(int page=1,string search=null,int? categoryId= null)
+        public async Task<ActionResult> Index(int page=1,string? search=null,int? categoryId= null)
         {
             
             var client = _httpClientFactory.CreateClient("LibraryApi");

@@ -22,7 +22,7 @@ namespace Library.BusinessLayer.Concrete
             await _newsletterSubscriberDal.DeleteAsync(t);
         }
 
-        public async Task <NewsletterSubscriber> TGetByIdAsync(int id)
+        public async Task <NewsletterSubscriber?> TGetByIdAsync(int id)
         {
             return await _newsletterSubscriberDal.GetByIdAsync(id);
         }

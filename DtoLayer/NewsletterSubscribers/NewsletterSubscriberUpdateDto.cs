@@ -12,6 +12,6 @@ namespace Library.DtoLayer.NewsletterSubscribers
 
         public int NewsletterSubscriberID { get; set; }
      
-        public string Email { get; set; }
+        public string Email { get; set; } = string.Empty;
     }
 }

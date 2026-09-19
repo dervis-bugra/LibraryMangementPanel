@@ -19,7 +19,7 @@ namespace Library.BusinessLayer.Concrete
             await _borrowDal.DeleteAsync(t);
         }
 
-        public async Task<Borrow> TGetByIdAsync(int id)
+        public async Task<Borrow?> TGetByIdAsync(int id)
         {
             return await _borrowDal.GetByIdAsync(id);
         }
