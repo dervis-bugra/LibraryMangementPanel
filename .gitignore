@@ -25,3 +25,6 @@ logs/
 
 ## Office gecici dosyalari
 ~$*
+
+## Docker (gizli degerler)
+.env

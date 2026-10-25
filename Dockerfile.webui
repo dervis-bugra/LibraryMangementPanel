@@ -1,0 +1,23 @@
+# ===== AŞAMA 1: MUTFAK (derleme) =====
+# .NET 9 SDK image'ı: derleyici ve araçlar burada
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+
+# Image içindeki çalışma klasörü (Linux yolu, C:\ yok)
+WORKDIR /src
+
+# Çözüm klasöründeki her şeyi (.dockerignore'dakiler hariç) image içine kopyala
+COPY . .
+
+# WebUI'yi Release modda yayına hazırla, çıktıyı /app/publish'e yaz
+RUN dotnet publish Library.WebUI/Library.WebUI.csproj -c Release -o /app/publish
+
+# ===== AŞAMA 2: SERVİS (çalıştırma) =====
+# Sadece ASP.NET runtime: SDK ve kaynak kod burada YOK
+FROM mcr.microsoft.com/dotnet/aspnet:9.0
+WORKDIR /app
+
+# Aşama 1'in çıktısını (hazır tabak) buraya kopyala
+COPY --from=build /app/publish .
+
+# Container açılınca çalışacak komut
+ENTRYPOINT ["dotnet", "Library.WebUI.dll"]
