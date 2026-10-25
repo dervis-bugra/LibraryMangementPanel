@@ -21,6 +21,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\BusinessLayer\Library.BusinessLayer.csproj" />
+    <ProjectReference Include="..\Library.WebApi\Library.WebApi.csproj" />
   </ItemGroup>
 
 </Project>

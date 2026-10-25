@@ -176,7 +176,58 @@ Yenileme isteği, sonsuz döngüyü önlemek için handler'a bağlı olmayan ayr
 
 ## Kurulum
 
-### Gereksinimler
+### Docker ile çalıştırma (en kolay yol)
+
+Gereksinim: Docker Desktop.
+
+**1. Ayar dosyasını oluştur**
+
+```bash
+cp .env.example .env
+```
+
+`.env` dosyasını aç ve `SQL_SIFRESI` ile `JWT_ANAHTARI` değerlerini kendin belirle:
+
+- SQL şifresi en az 8 karakter olmalı; büyük harf, küçük harf, rakam ve sembol içermeli (SQL Server basit şifreyi kabul etmez).
+- JWT anahtarı en az 32 karakter olmalı.
+
+**2. Başlat**
+
+```bash
+docker compose up -d --build
+```
+
+İlk açılışta API, veritabanı tablolarını kendiliğinden oluşturur (`Migrate()`).
+
+**3. Aç**
+
+- Panel: http://localhost:5297
+- API: http://localhost:5164
+
+**4. Durdur**
+
+```bash
+docker compose down
+```
+
+> Veriyi de silmek için `docker compose down -v` kullan. Bu komut veritabanındaki tüm veriyi siler; bir sonraki başlatmada boş veritabanıyla başlarsın.
+
+**5. İlk giriş**
+
+Docker'da veritabanı boş açılır, hazır kullanıcı yoktur.
+
+1. Panelde http://localhost:5297/Account/Register adresinden kayıt ol. Kullanıcı `Member` rolü alır.
+2. Yönetim sayfaları için `Admin` rolü gerekir. Aşağıdaki komutu çalıştır (`<SQL_SIFRESI>` ve `<kullanici_adin>` yerine kendi değerlerini yaz):
+
+```bash
+docker compose exec sqlserver /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P "<SQL_SIFRESI>" -d LibraryDb -Q "INSERT INTO AspNetUserRoles (UserId, RoleId) SELECT u.Id, r.Id FROM AspNetUsers u CROSS JOIN AspNetRoles r WHERE u.UserName='<kullanici_adin>' AND r.Name='Admin'"
+```
+
+3. Rol verildikten sonra çıkış yapıp yeniden giriş yap. Giriş jetonu (token) eski rolleri taşır, yeni rol ancak yeni girişte geçerli olur.
+
+### Docker olmadan çalıştırma
+
+**Gereksinimler**
 - .NET 9 SDK
 - SQL Server (LocalDB veya Express yeterli)
 
@@ -248,6 +299,15 @@ ihtiyaç duyulmaz — `IBorrowDal` arayüzünün sahtesi **Moq** ile üretilir.
 | `TReturnBookAsync_KitapZatenIadeEdilmisse_ExceptionFirlatir` | İade edilmiş kayıt tekrar iade edilemez |
 | `TReturnBookAsync_KitapIadeEdilmemisse_IadeKaydiGuncellenir` | İade işlemi `ReturnDate` alanını doldurur |
 
+`MemberAddDtoValidator` (FluentValidation) kuralları da test edilir. Bu testlerde Moq
+gerekmez, çünkü validator veritabanına bağlı olmayan saf bir mantıktır.
+
+| Test | Doğruladığı kural |
+|---|---|
+| `Validate_GecerliUye_HataVermez` | Geçerli üye verisi hata üretmez |
+| `Validate_TelefonDokuzRakamsa_TelefonAlaniHataVerir` | Telefon 10-15 rakam içermeli |
+| `Validate_UyelikTarihiGelecektense_TarihAlaniHataVerir` | Üyelik tarihi gelecekte olamaz |
+
 ---
 
 ## Bilinen Eksikler
@@ -257,9 +317,10 @@ Bilinçli olarak yapılmayan veya sonraya bırakılan işler:
 - Sayfalama, arama ve filtreleme yalnızca `Book` için mevcut
 - WebUI controller'larında tekrarlanan `HttpClient` kodu ortak bir servise çıkarılmadı
 - Token ömrü üç ayrı yerde tanımlı; API'nin cevabında bitiş zamanını da döndürmesi daha doğru olurdu
-- Yalnızca `BorrowManager` test edildi
+- Test kapsamı sınırlı: `BorrowManager` ve `MemberAddDtoValidator` test edildi. Diğer yöneticiler (`Book`, `Category`, `Member`, `Announcement`, `NewsletterSubscriber`) yalnızca veri katmanına aktarma yapıyor, kendi iş kuralları yok; kalan validator'lar ve `TokenService` için test yok
 - Soft delete, önbellekleme (`IMemoryCache`) ve kapak görseli yükleme yok
 - `AppUser` ile `Member` arasında ilişki kurulmadı — iki ayrı kullanıcı kavramı
+- Docker yapılandırması yalnızca yerel deneme içindir: SQL Server portu (1433) dışarı açık, HTTPS yok, canlı yayın (deploy) yapılmadı
 
 Refresh token için **proaktif yenileme** (istekten önce süre kontrolü) uygulanmıştır.
 Üretim sistemlerinde bu yöntem, `401` sonrası yeniden deneme yaklaşımıyla birlikte
