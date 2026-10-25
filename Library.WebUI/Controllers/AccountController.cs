@@ -33,7 +33,7 @@ namespace Library.WebUI.Controllers
         return View();
         }
 
-        [HttpPost("Login")]
+        [HttpPost]
         public async Task<ActionResult> Register(RegisterViewModel model)
         {
             if (!ModelState.IsValid)

@@ -12,13 +12,15 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddTransient<JwtForwardingHandler>();
 
+var apiBaseUrl = builder.Configuration["ApiBaseUrl"] ?? "http://localhost:5164/api/";
+
 builder.Services.AddHttpClient("LibraryApi", opt =>
 {
-    opt.BaseAddress = new Uri("http://localhost:5164/api/");
+    opt.BaseAddress = new Uri(apiBaseUrl);
 }).AddHttpMessageHandler<JwtForwardingHandler>();
 builder.Services.AddHttpClient("LibraryApiNoAuth", opt =>
 {
-    opt.BaseAddress = new Uri("http://localhost:5164/api/");
+    opt.BaseAddress = new Uri(apiBaseUrl);
 });
 
 

@@ -14,6 +14,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi.Writers;
 using Serilog;
 using System.Text;
 
@@ -87,6 +88,17 @@ configuration
 );
 
 var app = builder.Build();
+
+if (app.Configuration["Database:MigrateOnStartup"] == "true")
+{
+    using var scope = app.Services.CreateScope();
+
+    var libraryContext = scope.ServiceProvider.GetRequiredService<LibraryContext>();
+    libraryContext.Database.Migrate();
+
+    var identityContext = scope.ServiceProvider.GetRequiredService<IdentityContext>();
+    identityContext.Database.Migrate();
+}
 app.UseExceptionHandler();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
