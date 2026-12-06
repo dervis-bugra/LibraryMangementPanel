@@ -1,5 +1,7 @@
 # Library Management Panel
 
+[![CI](https://github.com/dervis-bugra/LibraryMangementPanel/actions/workflows/ci.yml/badge.svg)](https://github.com/dervis-bugra/LibraryMangementPanel/actions/workflows/ci.yml)
+
 ASP.NET Core ile geliştirilmiş, N-katmanlı mimariye sahip kütüphane yönetim sistemi.
 JWT ile korunan bir **REST API** ve bu API'yi tüketen bir **MVC admin paneli** olmak üzere
 iki ayrı uygulamadan oluşur.
